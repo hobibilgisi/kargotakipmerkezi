@@ -1,6 +1,9 @@
 // Kargo Takip Merkezi — Cloudflare Worker + D1 (çok firmalı gönderi takibi)
 // Giriş: 4 haneli PIN (wrangler secret PANEL_PIN). Oturum çerezi D1'de (özeti) tutulur.
-import APP from './app.html';
+import APP_HAM from './app.html';
+import SURUM_HAM from '../SURUM';   // tek satır: AA.BB.CCC (VERSIYONLAMA_STANDARDI.md)
+const SURUM = SURUM_HAM.trim();
+const APP = APP_HAM.replaceAll('{{SURUM}}', SURUM);
 import { GRUPLAR, NIHAI, firma, otomatikMi, kodDuzelt, kodGecerli, firmaTahmin, firmaBul, sorgula, firmaListesi, FIRMALAR } from './firmalar.js';
 
 const OTURUM_SN = 30 * 24 * 3600;            // 30 gün açık kalsın (mobil kullanım)
@@ -35,7 +38,7 @@ const kac = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // ---------- Giriş ekranı ----------
 const girisSayfasi = (uyari = '') => `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b2d4f"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/ikon.svg"><title>Kargo Takip Merkezi · Giriş</title>
 <style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#eef1f7;color:#1b2d4f;font:16px system-ui,sans-serif}main{width:min(92%,360px);padding:28px;background:#fff;border-radius:22px;box-shadow:0 10px 40px #1b2d4f1c}small{color:#c4572a;font-weight:700;letter-spacing:2px}h1{font-size:26px;margin:10px 0 22px}input,button{width:100%;padding:14px;border-radius:12px;font-size:22px;margin-top:10px}input{border:1px solid #8f9bb3;text-align:center;letter-spacing:12px}button{background:#1b2d4f;color:#fff;border:0;font-weight:600}p{color:#953822;min-height:1.4em}</style>
-<main><small>KARGO TAKİP MERKEZİ</small><h1>Gönderi takibi</h1><form method="post" action="/giris"><label for="pin">Şifre</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4}" maxlength="4" required autofocus><button>Giriş yap</button></form><p role="status">${kac(uyari)}</p></main></html>`;
+<main><small>KARGO TAKİP MERKEZİ</small><h1>Gönderi takibi</h1><form method="post" action="/giris"><label for="pin">Şifre</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" pattern="[0-9]{4}" maxlength="4" required autofocus><button>Giriş yap</button></form><p role="status">${kac(uyari)}</p><p style="margin:0;text-align:center;font-size:11px;color:#8f9bb3">sürüm ${SURUM}</p></main></html>`;
 
 const MANIFEST = JSON.stringify({
   name: 'Kargo Takip Merkezi', short_name: 'Kargo Takip', start_url: '/', display: 'standalone',

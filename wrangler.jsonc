@@ -8,7 +8,7 @@
   "account_id": "3496e35f48a21b7a0be128c59701d99a",
   "workers_dev": true,
   "preview_urls": false,
-  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/SURUM"], "fallthrough": true }],
   "d1_databases": [
     {
       "binding": "DB",

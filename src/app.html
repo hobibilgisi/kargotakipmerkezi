@@ -12,6 +12,7 @@ header{background:#1b2d4f;color:#fff;border-radius:20px;padding:16px 18px 12px;p
 .anahtar input[type=checkbox]{width:52px;height:30px;min-height:0;accent-color:#1f8a57;flex:0 0 auto}
 .uyari{background:#fff1e6;border:1px solid #f3c29b;border-radius:10px;padding:8px 10px;font-size:13px;color:#7a3511}
 header small{color:#ffb36b;letter-spacing:1px;font-weight:700}
+header .surum{color:#8fa0bf;font-size:11px;font-weight:400;letter-spacing:0;margin-left:6px;opacity:.8}
 h1{margin:2px 0 4px;font-size:25px}
 #mesaj{font-size:14px;margin:4px 0 10px;color:#dbe3f0;min-height:1.4em}
 nav{display:flex;gap:6px;overflow-x:auto}
@@ -80,7 +81,7 @@ body.arsivde header{background:#3d3320}
 </style>
 <main>
 <header>
- <small>KARGO TAKİP MERKEZİ</small>
+ <small>KARGO TAKİP MERKEZİ</small><span class="surum" title="Sürüm (AA.BB.CCC)">s. {{SURUM}}</span>
  <button id="ayarAc" aria-label="Ayarlar" aria-pressed="false" title="Ayarlar">⚙️</button>
  <h1>Gönderi takibi</h1>
  <p id="mesaj" role="status">Yükleniyor…</p>

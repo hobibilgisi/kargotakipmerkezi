@@ -1,5 +1,7 @@
 # Kargo Takip Merkezi (çok firmalı gönderi takibi)
 
+> Belge sürümü: 01.00.000 · Son güncelleme: 08.12.2026
+
 `kargo_takibi` projesinin **tamamen bağımsız** kopyasından geliştirildi (2026-12-04).
 Ayrı klasör, ayrı `node_modules`, ayrı Worker adı (`kargotakipmerkezi`), ayrı D1 veritabanı, ayrı oturum çerezi. (Veritabanının adı `kargo-merkez` olarak kaldı: D1 veritabanları yeniden adlandırılamaz ve bu ad dışarıdan görünmez.)
 Mobilde kullanılan canlı **gonderi-takip** servisine ve veritabanına hiçbir bağlantısı yoktur.

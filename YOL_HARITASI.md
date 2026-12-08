@@ -1,5 +1,7 @@
 # Kargo Takip Merkezi · Yol haritası
 
+> Belge sürümü: 01.00.000 · Son güncelleme: 08.12.2026
+
 İlham: [shipink.io/tr](https://shipink.io/tr/) ve [kargom.com](https://www.kargom.com/) (2026-12-04'te incelendi).
 1. aşama tamamlandı (bkz. README). Aşağıdakiler önerilen sıradır; her madde ayrı onayla başlar.
 

@@ -1,5 +1,7 @@
 # Kargo Takip Merkezi — Proje Raporu
 
+> Belge sürümü: 01.00.000 · Son güncelleme: 08.12.2026
+
 > **Ne:** Birden çok kargo firmasındaki gönderileri tek panelden takip eden, telefondan kullanılan web uygulaması.
 > **Durum (05.12.2026):** Canlı → https://kargotakipmerkezi.xair.workers.dev · 1. aşama tamam · 45 gönderi / 111 koli
 > **Kod büyüklüğü:** ~980 satır (JavaScript, HTML/CSS, SQL, Python) · Dış kütüphane: yalnızca `wrangler` (geliştirme aracı)
