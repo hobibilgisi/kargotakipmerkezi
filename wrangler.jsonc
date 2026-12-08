@@ -1,0 +1,23 @@
+{
+  // Cloudflare Worker yapılandırması — Kargo Takip Merkezi (kargo_takibi'nden BAĞIMSIZ kopya)
+  // Canlı "gonderi-takip" servisine ve veritabanına bağlı DEĞİLDİR.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kargotakipmerkezi",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-12-01",
+  "account_id": "3496e35f48a21b7a0be128c59701d99a",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kargo-merkez",
+      "database_id": "805133f1-8fd3-42c2-9eb9-fb8c51a321d7",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Gündüz 08:00–20:00 (TSİ) arası 2 saatte bir otomatik sorgu (UTC saatleri)
+  "triggers": { "crons": ["0 5-17/2 * * *"] },
+  "observability": { "enabled": true }
+}

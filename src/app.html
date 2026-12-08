@@ -1,0 +1,623 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b2d4f"><meta name="referrer" content="same-origin"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/ikon.svg"><link rel="apple-touch-icon" href="/ikon.svg"><title>Kargo Takip Merkezi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#1b2d4f;font:16px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:980px;margin:auto;padding:14px 12px 80px}
+header{background:#1b2d4f;color:#fff;border-radius:20px;padding:16px 18px 12px;position:relative}
+#ayarAc{position:absolute;top:12px;right:12px;background:transparent;color:#fff;border:1px solid #3a4f75;font-size:20px;min-height:40px;padding:4px 10px}
+#ayarAc[aria-pressed=true]{background:#ffb36b;color:#2a1a08;border-color:#ffb36b}
+.anahtar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eef1f6}
+.anahtar:last-of-type{border-bottom:0}
+.anahtar b{display:block}
+.anahtar input[type=checkbox]{width:52px;height:30px;min-height:0;accent-color:#1f8a57;flex:0 0 auto}
+.uyari{background:#fff1e6;border:1px solid #f3c29b;border-radius:10px;padding:8px 10px;font-size:13px;color:#7a3511}
+header small{color:#ffb36b;letter-spacing:1px;font-weight:700}
+h1{margin:2px 0 4px;font-size:25px}
+#mesaj{font-size:14px;margin:4px 0 10px;color:#dbe3f0;min-height:1.4em}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav button{background:transparent;color:#dbe3f0;border:1px solid #3a4f75;flex:1 0 auto}
+nav button[aria-selected=true]{background:#ffb36b;color:#2a1a08;border-color:#ffb36b}
+button,input,select,textarea{font:inherit;min-height:44px;padding:9px 12px;border:1px solid #c9d1de;border-radius:12px;background:#fff;color:#1d3d66}
+button{font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+.satir{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ana{background:#1b2d4f;color:#fff;border:0}
+.vurgu{background:#ffb36b;color:#2a1a08;border:0}
+progress{width:100%;height:10px;accent-color:#ffb36b;margin-top:10px}
+section{margin-top:12px}
+#ozet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+#ozet button{text-align:left;font-size:13px;padding:8px 10px;border-left:5px solid var(--r)}
+#ozet b{display:block;font-size:24px}
+#ozet [aria-pressed=true]{background:#1b2d4f;color:#fff}
+.arac{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:6px}
+#sayac{font-size:13px;color:#56657c;margin:4px 2px}
+.kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+article{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #dbe1ea;border-left:6px solid var(--r);overflow-wrap:anywhere}
+article .ust{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+article strong{font:bold 16px ui-monospace,monospace}
+.rozet{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--r);color:#fff;white-space:nowrap}
+.firma{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid var(--f);color:var(--f);white-space:nowrap}
+article h2{font-size:15px;margin:4px 0}
+article p{margin:4px 0;font-size:14px}
+.ikincil{color:#5a6880;font-size:13px}
+.hata{color:#9a3412;font-size:13px}
+.not{background:#fff6e0;border-radius:8px;padding:4px 8px;font-size:13px}
+.islemler{margin-top:8px}
+.islemler button,.islemler a{min-height:38px;padding:6px 10px;font-size:14px}
+a.dugme{color:#1d3d66;font-weight:600;text-decoration:none;border:1px solid #c9d1de;border-radius:12px;display:inline-flex;align-items:center;padding:9px 12px;background:#fff}
+details.gecmis{margin-top:6px;font-size:13px}details.gecmis summary{cursor:pointer;color:#1d3d66;font-weight:600;padding:4px 0}
+details.gecmis li{margin:3px 0}
+.kutu{background:#fff;border-radius:14px;padding:14px;margin-top:12px;border:1px solid #dbe1ea}
+.kutu h3{margin:0 0 8px;font-size:17px}
+textarea{width:100%;min-height:110px}
+label.alan{display:flex;flex-direction:column;font-size:13px;color:#56657c;gap:3px}
+#desiSatirlar{display:grid;gap:8px}
+.paket{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:6px;align-items:end}
+.paket input{width:100%;min-width:0;padding:9px 6px}
+.paket .sonuc{grid-column:1/-1;font-size:13px;color:#56657c;margin-top:-2px}
+#desiToplam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#desiToplam div{background:#f3f5f9;border-radius:12px;padding:10px}
+#desiToplam b{display:block;font-size:24px}
+#desiToplam .buyuk{background:#ffe6cc}
+code{background:#eef1f6;padding:1px 5px;border-radius:5px}
+.tablo{width:100%;border-collapse:collapse;font-size:14px}.tablo td{padding:5px 4px;border-bottom:1px solid #eef1f6}
+@media(max-width:620px){.kartlar{grid-template-columns:1fr}h1{font-size:22px}.paket{grid-template-columns:repeat(3,minmax(0,1fr))}.paket .sil{grid-column:span 1}}
+@media(min-width:760px){#ozet{grid-template-columns:repeat(6,1fr)}}
+.arac2{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:6px}
+#secModu[aria-pressed=true]{background:#ffb36b;color:#2a1a08;border-color:#ffb36b}
+#gorunum[aria-pressed=true]{background:#5b4a2e;color:#fff;border-color:#5b4a2e}
+#partiKutu{border-left:6px solid #ffb36b}
+#partiKutu h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.tehlike{color:#9a3412;border-color:#e8b9a5}
+.tehlike.dolu{background:#9a3412;color:#fff;border-color:#9a3412}
+.parti{font-size:13px;color:#7a5a1e}
+article.secili{outline:3px solid #ffb36b;outline-offset:-1px}
+article .sec{width:22px;height:22px;min-height:0;margin:0 6px 0 0;vertical-align:middle;accent-color:#1b2d4f}
+#secimBar{position:sticky;bottom:8px;z-index:5;background:#1b2d4f;color:#fff;border-radius:16px;padding:10px;margin-top:12px;box-shadow:0 6px 24px #1b2d4f55}
+#secimBar button,#secimBar select{min-height:38px;padding:6px 10px;font-size:14px}
+#secimBar b{margin-right:4px}
+body.arsivde header{background:#3d3320}
+[hidden]{display:none!important}
+</style>
+<main>
+<header>
+ <small>KARGO TAKİP MERKEZİ</small>
+ <button id="ayarAc" aria-label="Ayarlar" aria-pressed="false" title="Ayarlar">⚙️</button>
+ <h1>Gönderi takibi</h1>
+ <p id="mesaj" role="status">Yükleniyor…</p>
+ <nav role="tablist">
+  <button role="tab" data-sekme="takip" aria-selected="true">Takip</button>
+  <button role="tab" data-sekme="sorgu" aria-selected="false">Sorgu</button>
+  <button role="tab" data-sekme="desi" aria-selected="false">Desi</button>
+  <button role="tab" data-sekme="diger" aria-selected="false">Diğer</button>
+ </nav>
+</header>
+
+<!-- ============ TAKİP (toplu liste) ============ -->
+<section id="s-takip">
+ <div class="satir">
+  <button id="hepsi" class="vurgu" style="flex:1 1 200px">Tümünü sorgula</button>
+  <button id="durdur" hidden>Durdur</button>
+  <button id="paylas">Özeti paylaş</button>
+ </div>
+ <progress id="bar" value="0" max="1" hidden></progress>
+ <div id="ozet"></div>
+ <div class="arac">
+  <input type="search" id="ara" placeholder="Kod, belge, alıcı, il ara" aria-label="Ara">
+  <select id="firmaSuz" aria-label="Firma süz"><option value="">Tüm firmalar</option></select>
+ </div>
+ <div class="arac2">
+  <select id="partiSuz" aria-label="Toplu gönderi süz"><option value="">Tüm toplu gönderiler</option></select>
+  <button id="secModu" aria-pressed="false">Seç</button>
+  <button id="gorunum" aria-pressed="false" title="Arşivlenen gönderileri göster">Arşiv</button>
+ </div>
+ <div id="partiKutu" class="kutu" hidden>
+  <h3><span id="pAd"></span><span id="pSayi" class="ikincil" style="font-size:13px;font-weight:400"></span></h3>
+  <div class="satir" id="pAktifIslem">
+   <button id="pEkleAc" class="ana">+ Gönderi ekle</button>
+   <button id="pTamamArsiv">Tamamlananları arşivle</button>
+   <button id="pHepsiArsiv">Tümünü arşivle</button>
+  </div>
+  <div class="satir" id="pArsivIslem" hidden>
+   <button id="pHepsiGeri" class="ana">Tümünü geri al</button>
+   <button id="pArsivSil" class="tehlike">Arşivdekileri kalıcı sil</button>
+  </div>
+  <div id="pEkleForm" hidden style="margin-top:10px">
+   <textarea id="pYeni" placeholder="Her satıra bir kod (ya da kod;belge;alıcı;il;firma)"></textarea>
+   <div class="satir" style="margin-top:8px"><select id="pFirma" aria-label="Varsayılan firma"></select><button id="pEkle" class="ana">Bu toplu gönderiye ekle</button></div>
+   <p id="pEkleSonuc" class="ikincil"></p>
+  </div>
+  <details class="gecmis" style="margin-top:10px"><summary>Ad değiştir · toplu gönderiyi sil</summary>
+   <form id="pAdForm" class="satir" style="margin:6px 0"><input id="pAdYeni" style="flex:1" maxlength="80" aria-label="Yeni ad"><button>Adı kaydet</button></form>
+   <div class="satir"><button id="pDagit" class="tehlike">Grubu kaldır (gönderiler kalır)</button><button id="pTamSil" class="tehlike dolu">Tamamen sil (gönderilerle)</button></div>
+  </details>
+ </div>
+ <p id="sayac"></p>
+ <div id="kartlar" class="kartlar"></div>
+ <div id="secimBar" class="satir" hidden>
+  <b id="secSayi">0 seçili</b>
+  <button id="secHepsi">Görünenleri seç</button>
+  <button id="secArsiv">Arşivle</button>
+  <button id="secGeri">Geri al</button>
+  <select id="secTasi" aria-label="Toplu gönderiye taşı"></select>
+  <button id="secCikar">Gruptan çıkar</button>
+  <button id="secSil" class="tehlike dolu">Sil</button>
+  <button id="secBitir">Bitti</button>
+ </div>
+</section>
+
+<!-- ============ SORGU (tekil + toplu, listeye eklemeden) ============ -->
+<section id="s-sorgu" hidden>
+ <div class="kutu">
+  <h3>Tekil / toplu sorgu</h3>
+  <p class="ikincil">Bir veya birden çok kod yaz (her satıra bir). Listeye eklemeden durumuna bakılır; istersen sonra listeye eklersin.</p>
+  <textarea id="sKodlar" placeholder="600000000001&#10;1Z999AA10123456784"></textarea>
+  <div class="satir" style="margin-top:8px">
+   <select id="sFirma" aria-label="Firma"><option value="">Firmayı koddan tanı</option></select>
+   <button id="sSorgula" class="ana">Sorgula</button>
+   <button id="sDurdur" hidden>Durdur</button>
+  </div>
+  <p class="ikincil" id="sFirmaBilgi"></p>
+ </div>
+ <div id="sSonuc"></div>
+ <div class="satir" style="margin-top:10px" id="sTopluEkleKutu" hidden><button id="sTopluEkle">Bulunanların hepsini listeye ekle</button><span id="sTopluEkleSonuc" class="ikincil"></span></div>
+</section>
+
+<!-- ============ DESİ HESAPLAMA ============ -->
+<section id="s-desi" hidden>
+ <div class="kutu">
+  <h3>Desi / ücretli ağırlık hesaplama</h3>
+  <p class="ikincil">Desi = en × boy × yükseklik (cm) ÷ bölen. Kargo firmaları her koli için desi ile gerçek kilogramdan <b>büyük olanı</b> ücretlendirir.</p>
+  <div class="satir" style="margin-bottom:10px">
+   <label class="alan">Bölen
+    <select id="bolen"><option value="3000">3000 · yurt içi kargo (standart)</option><option value="4000">4000</option><option value="5000">5000 · uluslararası ekspres / hava</option><option value="6000">6000</option></select>
+   </label>
+  </div>
+  <div id="desiSatirlar"></div>
+  <div class="satir" style="margin-top:8px"><button id="paketEkle">+ Koli ekle</button><button id="desiTemizle">Temizle</button><button id="desiKopyala">Sonucu kopyala</button></div>
+  <div id="desiToplam"></div>
+  <p class="ikincil" id="desiNot" style="margin-top:10px">Not: Firmalar desiyi genellikle bir üst tam sayıya (bazıları 0,5'e) yuvarlar; kesin fiyat için firmanın tarifesine bakın.</p>
+ </div>
+</section>
+
+<!-- ============ DİĞER ============ -->
+<section id="s-diger" hidden>
+ <div class="kutu">
+  <h3>Listeye gönderi ekle</h3>
+  <p class="ikincil">Her satıra bir gönderi: <code>kod;belge;alıcı;il;firma</code>. Yalnızca kod da yazılabilir. Firma sütunu boşsa aşağıda seçilen firma kullanılır. Excel'den sütunları kopyalayıp yapıştırabilirsin.</p>
+  <textarea id="yeni" placeholder="600000000001;FT000001;ÖRNEK MAĞAZA;Konya;Yurtiçi&#10;1234567890;;Ahmet Y.;İzmir;Aras"></textarea>
+  <div class="satir" style="margin-top:8px"><select id="ekleFirma" aria-label="Varsayılan firma"><option value="">Firma: koddan tanı</option></select>
+   <select id="eklePartiSec" aria-label="Toplu gönderi"></select>
+   <input id="ekleYeniParti" placeholder="Yeni toplu gönderinin adı (ör. Bayi sevkiyatı 08.12)" maxlength="80" style="flex:1 1 220px" hidden>
+   <button id="ekle" class="ana">Ekle</button></div>
+  <p id="ekleSonuc" class="ikincil"></p>
+ </div>
+ <div class="kutu">
+  <h3>Dışa aktar</h3>
+  <p><a class="dugme" href="/api/csv">Durum + geçmiş CSV indir</a></p>
+  <p class="ikincil" id="otoBilgi"></p>
+ </div>
+ <div class="kutu">
+  <h3>Desteklenen firmalar</h3>
+  <table class="tablo" id="firmaTablo"></table>
+  <p class="ikincil">"Otomatik" olanlar panelden sorgulanır. Diğerlerinde kod panoya kopyalanıp resmî takip sayfası açılır; durumu kartta "Durumu elle güncelle" ile girebilirsin.</p>
+ </div>
+</section>
+
+<!-- ============ AYARLAR (başlıktaki ⚙️) ============ -->
+<section id="s-ayarlar" hidden>
+ <div class="kutu">
+  <h3>⚙️ Ayarlar</h3>
+  <label class="anahtar"><span><b>Açılış şifresi (PIN)</b><span class="ikincil">Açıkken uygulama 4 haneli şifre sorar. Açmak ve kapatmak için mevcut PIN gerekir.</span></span><input type="checkbox" id="ayPin"></label>
+  <form id="ayPinForm" class="satir" hidden style="margin:4px 0 10px">
+   <input id="ayPinGir" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="PIN" aria-label="Mevcut PIN" autocomplete="current-password" style="width:110px;text-align:center;letter-spacing:4px">
+   <button class="ana" id="ayPinOnay">Onayla</button><button type="button" id="ayPinVazgec">Vazgeç</button>
+  </form>
+  <p class="uyari" id="ayPinUyari" hidden>Şifre kapalı: adresi bilen herkes gönderileri görebilir, değiştirebilir ve silebilir. Adresi yalnızca güvendiğin kişilerle paylaş.</p>
+  <label class="anahtar"><span><b>Otomatik sorgu</b><span class="ikincil">Gündüz 2 saatte bir, otomatik sorgusu olan firmaların teslim edilmemiş gönderilerini kontrol eder.</span></span><input type="checkbox" id="ayOto"></label>
+  <p class="ikincil" id="aySonuc" role="status"></p>
+ </div>
+ <form method="post" action="/cikis" class="kutu" id="cikisKutu"><button>Çıkış yap</button></form>
+</section>
+
+<script>
+(()=>{
+const GRUPLAR=['Tümü','Devam eden','Ulaştırılan','Teslim edilemeyen','İade edilen','Sorgulanmadı'];
+const RENK={'Devam eden':'#2b6cb0','Ulaştırılan':'#1f8a57','Teslim edilemeyen':'#c2552a','İade edilen':'#7d4bb0','Sorgulanmadı':'#8794a8','Tümü':'#1b2d4f'};
+const ARALIK=2500;
+const $=id=>document.getElementById(id);
+let veri=[],FIRMA={},firmalar=[],secili=0,calisiyor=false,durdur=false;const hatalar=new Map();
+let partiler=[],arsivde=false,secimModu=false;const secim=new Set();
+const TAMAM=['Ulaştırılan','İade edilen'];   // tamamlanmış (nihai) durumlar
+const partiAd=id=>partiler.find(p=>p.id===id)?.ad||'';
+const zaman=t=>t?new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const grupOf=g=>g.grup||'Sorgulanmadı';
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const sayi=(x,b=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:b});
+function el(ebeveyn,etiket,metin,sinif){const x=document.createElement(etiket);if(metin!=null)x.textContent=metin;if(sinif)x.className=sinif;ebeveyn&&ebeveyn.append(x);return x}
+function bildir(m){if(!calisiyor)$('mesaj').textContent=m}
+
+async function istek(yol,secenek={}){
+ const r=await fetch(yol,{...secenek,headers:{'content-type':'application/json',...(secenek.headers||{})},signal:AbortSignal.timeout(35000)});
+ if(r.status===401){location.reload();throw Error('Oturum sona erdi')}
+ const j=await r.json().catch(()=>({ok:false,hata:'HTTP '+r.status}));
+ if(!r.ok&&j.ok!==false)throw Error('HTTP '+r.status);
+ return j;
+}
+
+// ---------- Firma yardımcıları ----------
+const firmaAd=id=>FIRMA[id]?.ad||id;
+function firmaRozet(ebeveyn,id){const s=el(ebeveyn,'span',firmaAd(id),'firma');s.style.setProperty('--f',FIRMA[id]?.renk||'#56657c');return s}
+function resmiLink(ebeveyn,id,kod){
+ const f=FIRMA[id];if(!f)return;
+ const dolu=f.link.includes('{kod}');
+ const a=el(ebeveyn,'a','Resmî sayfa ↗','dugme');a.href=dolu?f.link.replace('{kod}',encodeURIComponent(kod)):f.link;a.target='_blank';a.rel='noopener noreferrer';
+ if(!dolu||f.uyari)a.onclick=()=>{navigator.clipboard?.writeText(kod).catch(()=>{});bildir((dolu?'':'Kod panoya kopyalandı; açılan sayfaya yapıştır. ')+(f.uyari||''))};
+ return a;
+}
+function kopyaDugme(ebeveyn,kod){const b=el(ebeveyn,'button','Kopyala');b.onclick=async()=>{try{await navigator.clipboard.writeText(kod);b.textContent='Kopyalandı'}catch{prompt('Kod',kod)}};return b}
+function firmaSecenekleri(sel,ilk){sel.replaceChildren();if(ilk!=null)el(sel,'option',ilk).value='';for(const f of firmalar){const o=el(sel,'option',f.ad+(f.otomatik?' · otomatik':''));o.value=f.id}}
+
+// ---------- Sekmeler ----------
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ $('ayarAc').setAttribute('aria-pressed','false');
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='s-'+b.dataset.sekme);
+ history.replaceState(null,'','#'+b.dataset.sekme);
+});
+
+// ================= TAKİP =================
+function suzulmus(){
+ const fs=$('firmaSuz').value,ps=$('partiSuz').value;
+ return veri.filter(g=>(!fs||g.firma===fs)&&(!ps||(ps==='0'?!g.parti_id:g.parti_id===+ps)));
+}
+function gorunen(){
+ const q=$('ara').value.trim().toLocaleLowerCase('tr');
+ return suzulmus().filter(g=>(!secili||GRUPLAR[secili]===grupOf(g))&&(!q||[g.kod,g.belge,g.alici,g.il,g.detay,firmaAd(g.firma),partiAd(g.parti_id)].join(' ').toLocaleLowerCase('tr').includes(q)));
+}
+function sayilar(liste){return GRUPLAR.map((g,i)=>i?liste.filter(x=>grupOf(x)===g).length:liste.length)}
+
+function ciz(){
+ const taban=suzulmus();
+ const oz=$('ozet');oz.replaceChildren();
+ sayilar(taban).forEach((n,i)=>{const b=el(oz,'button',GRUPLAR[i]);b.style.setProperty('--r',RENK[GRUPLAR[i]]);el(b,'b',n);b.setAttribute('aria-pressed',String(i===secili));b.onclick=()=>{secili=i;ciz()}});
+ const k=$('kartlar');k.replaceChildren();
+ for(const g of gorunen())kart(k,g,grupOf(g));
+ $('sayac').textContent=k.childElementCount+' / '+veri.length+(arsivde?' arşivlenmiş':'')+' gönderi gösteriliyor';
+ const oto=hedefler().length;
+ $('hepsi').textContent=(GRUPLAR[secili]==='Tümü'?'Tümünü':'"'+GRUPLAR[secili]+'" grubunu')+' sorgula ('+oto+')';
+ partiPaneli();secimCiz();
+}
+
+function kart(k,g,grup){
+ const f=FIRMA[g.firma]||{};
+ const a=el(k,'article');a.style.setProperty('--r',RENK[grup]);
+ if(secim.has(g.id))a.classList.add('secili');
+ const ust=el(a,'div',null,'ust');
+ if(secimModu){const lb=el(ust,'label');const cb=el(lb,'input',null,'sec');cb.type='checkbox';cb.checked=secim.has(g.id);cb.setAttribute('aria-label',g.kod+' seç');cb.onchange=()=>{cb.checked?secim.add(g.id):secim.delete(g.id);a.classList.toggle('secili',cb.checked);secimCiz()};el(lb,'strong',g.kod)}
+ else el(ust,'strong',g.kod);
+ const sag=el(ust,'span',null,'satir');sag.style.gap='4px';firmaRozet(sag,g.firma);el(sag,'span',grup,'rozet');
+ if(g.alici)el(a,'h2',g.alici);
+ if(g.parti_id&&$('partiSuz').value!==String(g.parti_id))el(a,'p','📦 '+partiAd(g.parti_id),'parti');
+ const alt=[g.belge,g.il,g.adet?g.adet+' koli':'',g.cikis?'çıkış '+g.cikis.split('-').reverse().join('.'):''].filter(Boolean).join(' · ');if(alt)el(a,'p',alt,'ikincil');
+ if(g.detay)el(a,'p',g.detay);
+ if(g.birim)el(a,'p','Teslim birimi: '+g.birim,'ikincil');
+ el(a,'p',g.kontrol?(g.kaynak==='elle'?'Elle güncellendi: ':'Son kontrol: ')+zaman(g.kontrol)+(g.degisti&&g.degisti!==g.kontrol?' · durum değişimi: '+zaman(g.degisti):''):(f.otomatik?'Henüz sorgulanmadı':'Otomatik sorgu yok · resmî sayfadan bakılır'),'ikincil');
+ if(g.son_not)el(a,'p','📝 '+g.son_not,'not');
+ if(hatalar.has(g.id))el(a,'p',hatalar.get(g.id),'hata');
+ const is=el(a,'div',null,'satir islemler');
+ if(arsivde){
+  const gb=el(is,'button','Geri al');gb.onclick=()=>topluIslem('geriAl',[g.id]);
+  const sb=el(is,'button','Kalıcı sil','tehlike');sb.onclick=()=>silOnay([g.id]);
+  resmiLink(is,g.firma,g.kod);return;
+ }
+ if(f.otomatik){const sb=el(is,'button','Sorgula');sb.onclick=async()=>{sb.disabled=true;await tekSorgu(g.id);ciz()}}
+ resmiLink(is,g.firma,g.kod);kopyaDugme(is,g.kod);
+ const d=el(a,'details',null,'gecmis');el(d,'summary',f.otomatik?'Geçmiş ve not':'Durumu elle güncelle · geçmiş · not');
+ d.ontoggle=async()=>{if(!d.open||d.dataset.y)return;d.dataset.y=1;
+  // elle durum
+  const fd=el(d,'form',null,'satir');fd.style.marginBottom='6px';
+  const sel=el(fd,'select');for(const gr of GRUPLAR.slice(1,5)){const o=el(sel,'option',gr);o.value=gr;if(gr===g.grup)o.selected=true}
+  const dt=el(fd,'input');dt.placeholder='Açıklama (ör. Dağıtıma çıktı)';dt.style.flex='1';el(fd,'button','Durumu kaydet');
+  fd.onsubmit=async e=>{e.preventDefault();const r=await istek('/api/g/'+g.id+'/durum',{method:'POST',body:JSON.stringify({grup:sel.value,detay:dt.value})});if(r.ok){Object.assign(g,r.kayit,{degisti:r.degisti?r.kayit.kontrol:g.degisti});hatalar.delete(g.id);ciz()}else alert(r.hata)};
+  const ul=el(d,'ul');el(ul,'li','Yükleniyor…');
+  try{const h=await istek('/api/g/'+g.id+'/gecmis');ul.replaceChildren();if(!h.length)el(ul,'li','Kayıt yok.');for(const x of h)el(ul,'li',[zaman(x.zaman),x.detay||x.grup,x.notu?'📝 '+x.notu:'',x.kaynak==='otomatik'?'(otomatik)':x.kaynak==='elle'&&!x.notu?'(elle)':''].filter(Boolean).join(' · '))}catch(e){ul.replaceChildren();el(ul,'li','Okunamadı: '+e.message)}
+  const fn=el(d,'form',null,'satir');const inp=el(fn,'input');inp.placeholder='Not ekle (ör. alıcı arandı)';inp.style.flex='1';el(fn,'button','Not kaydet');
+  fn.onsubmit=async e=>{e.preventDefault();if(!inp.value.trim())return;const r=await istek('/api/g/'+g.id+'/not',{method:'POST',body:JSON.stringify({not:inp.value})});if(r.ok){g.son_not=inp.value.trim();ciz()}};
+  // toplu gönderi + arşiv + sil
+  const fp=el(d,'div',null,'satir');fp.style.marginTop='6px';
+  const ps=el(fp,'select');ps.setAttribute('aria-label','Toplu gönderi');partiSecenekleri(ps,g.parti_id?null:'— toplu gönderi yok —');if(g.parti_id)ps.value=String(g.parti_id);
+  if(g.parti_id){const o=el(ps,'option','— gruptan çıkar —');o.value='cik'}
+  ps.onchange=()=>ps.value==='cik'?topluIslem('partidenCikar',[g.id]):ps.value&&topluIslem('partiyeTasi',[g.id],{parti:+ps.value});
+  const ar=el(fp,'button','Arşivle');ar.onclick=()=>topluIslem('arsivle',[g.id]);
+  const sl=el(fp,'button','Kalıcı sil','tehlike');sl.onclick=()=>silOnay([g.id]);
+ };
+}
+
+async function tekSorgu(id){
+ try{
+  let r;
+  for(let deneme=0;deneme<2;deneme++){r=await istek('/api/g/'+id+'/sorgula',{method:'POST'});if(r.ok||!r.gecici||r.dur)break;await bekle(8000)}
+  if(r.ok){const g=veri.find(x=>x.id===id);Object.assign(g,r.kayit,{degisti:r.degisti?r.kayit.kontrol:g.degisti});hatalar.delete(id)}
+  else hatalar.set(id,'Sorgu başarısız · '+r.hata);
+  return r;
+ }catch(e){hatalar.set(id,'Sorgu başarısız · '+e.message);return {ok:false,hata:e.message}}
+}
+
+// Toplu sorgu yalnızca otomatik sorgusu olan firmaların gönderilerinde çalışır
+function hedefler(){if(arsivde)return [];return suzulmus().filter(g=>(!secili||GRUPLAR[secili]===grupOf(g))&&FIRMA[g.firma]?.otomatik).map(g=>g.id)}
+
+async function toplu(){
+ const hedef=hedefler();
+ const atlanan=suzulmus().filter(g=>(!secili||GRUPLAR[secili]===grupOf(g))&&!FIRMA[g.firma]?.otomatik).length;
+ if(!hedef.length){bildir('Bu seçimde otomatik sorgulanabilen gönderi yok'+(atlanan?' ('+atlanan+' gönderi elle takip ediliyor).':'.'));return}
+ calisiyor=true;durdur=false;$('hepsi').disabled=true;$('durdur').hidden=false;$('bar').hidden=false;$('bar').max=hedef.length;$('bar').value=0;
+ let ok=0,hata=0,sebep='';
+ try{
+  for(const [i,id] of hedef.entries()){
+   if(durdur){sebep='Durduruldu.';break}
+   $('mesaj').textContent=(i+1)+' / '+hedef.length+' sorgulanıyor… '+ok+' başarılı, '+hata+' hatalı. Ekranı açık tut.';
+   const r=await tekSorgu(id);ciz();$('bar').value=i+1;
+   if(r.ok)ok++;else{hata++;if(r.dur){sebep=r.hata;break}}
+   if(hata>=5&&ok===0){sebep='Üst üste hata alındı, tur durduruldu.';break}
+   if(i<hedef.length-1)await bekle(ARALIK);
+  }
+ }finally{
+  calisiyor=false;$('hepsi').disabled=false;$('durdur').hidden=true;$('bar').hidden=true;
+  $('mesaj').textContent='Tur bitti · '+ok+' başarılı, '+hata+' hatalı'+(atlanan?' · '+atlanan+' elle takip (atlandı)':'')+' · '+zaman(Date.now())+(sebep?' · '+sebep:'');
+ }
+}
+
+// ================= TOPLU GÖNDERİ · ARŞİV · SİLME =================
+function partiSecenekleri(sel,ilk,yeni){
+ const once=sel.value;sel.replaceChildren();if(ilk!=null)el(sel,'option',ilk).value='';
+ for(const p of partiler)el(sel,'option',p.ad+' ('+p.aktif+(p.arsivde?' + '+p.arsivde+' arşiv':'')+')').value=String(p.id);
+ if(yeni)el(sel,'option','+ Yeni toplu gönderi…').value='yeni';
+ if([...sel.options].some(o=>o.value===once))sel.value=once;
+}
+function partiSuzCiz(){
+ const s=$('partiSuz'),once=s.value;s.replaceChildren();el(s,'option','Tüm toplu gönderiler').value='';
+ for(const p of partiler){const n=arsivde?p.arsivde:p.aktif;if(!n&&(arsivde||p.aktif+p.arsivde>0)&&once!==String(p.id))continue;el(s,'option','📦 '+p.ad+' ('+n+')').value=String(p.id)}
+ const partisiz=veri.filter(g=>!g.parti_id).length;if(partisiz)el(s,'option','Gruba bağlı olmayanlar ('+partisiz+')').value='0';
+ s.value=[...s.options].some(o=>o.value===once)?once:'';
+}
+function partiPaneli(){
+ const v=$('partiSuz').value,p=partiler.find(x=>String(x.id)===v);
+ $('partiKutu').hidden=!p;if(!p)return;
+ const ici=veri.filter(g=>g.parti_id===p.id),tamam=ici.filter(g=>TAMAM.includes(grupOf(g)));
+ $('pAd').textContent='📦 '+p.ad;
+ $('pSayi').textContent=arsivde?p.arsivde+' arşivde · '+p.aktif+' listede':p.aktif+' gönderi'+(ici.length?' · '+tamam.length+' tamamlandı · '+(ici.length-tamam.length)+' devam ediyor':'')+(p.arsivde?' · '+p.arsivde+' arşivde':'');
+ $('pAktifIslem').hidden=arsivde;$('pArsivIslem').hidden=!arsivde;if(arsivde)$('pEkleForm').hidden=true;
+ $('pTamamArsiv').textContent='Tamamlananları arşivle ('+tamam.length+')';$('pTamamArsiv').disabled=!tamam.length;
+ $('pHepsiArsiv').textContent='Tümünü arşivle ('+ici.length+')';$('pHepsiArsiv').disabled=!ici.length;
+ $('pHepsiGeri').disabled=$('pArsivSil').disabled=!ici.length;
+ if(document.activeElement!==$('pAdYeni'))$('pAdYeni').value=p.ad;
+}
+function secimCiz(){
+ $('secimBar').hidden=!secimModu;$('secModu').setAttribute('aria-pressed',String(secimModu));
+ if(!secimModu)return;
+ $('secSayi').textContent=secim.size+' seçili';
+ for(const id of ['secArsiv','secSil','secCikar','secTasi','secGeri'])$(id).disabled=!secim.size;
+ $('secArsiv').hidden=$('secTasi').hidden=$('secCikar').hidden=arsivde;$('secGeri').hidden=!arsivde;
+}
+async function topluIslem(islem,idler,ek={}){
+ if(!idler.length)return;
+ try{
+  const r=await istek('/api/toplu',{method:'POST',body:JSON.stringify({islem,idler,...ek})});
+  if(!r.ok){alert(r.hata);return}
+  const ad={arsivle:'arşivlendi',geriAl:'listeye geri alındı',sil:'kalıcı olarak silindi',partidenCikar:'gruptan çıkarıldı',partiyeTasi:'toplu gönderiye taşındı'}[islem];
+  idler.forEach(id=>secim.delete(id));await yukle();bildir(r.etkilenen+' gönderi '+ad+'.');
+ }catch(e){alert('İşlem yapılamadı: '+e.message)}
+}
+function silOnay(idler){
+ const kodlar=veri.filter(g=>idler.includes(g.id)).map(g=>g.kod);
+ const devam=veri.filter(g=>idler.includes(g.id)&&!TAMAM.includes(grupOf(g))).length;
+ if(!confirm(idler.length+' gönderi KALICI olarak silinecek'+(idler.length<=3?' ('+kodlar.join(', ')+')':'')+'.\n'+(devam?devam+' tanesi henüz tamamlanmadı.\n':'')+'Durum geçmişi ve notlar da silinir, geri alınamaz.\n\nYalnızca listeden kaldırmak istiyorsan "Arşivle"yi kullan.'))return;
+ topluIslem('sil',idler);
+}
+const seciliParti=()=>partiler.find(x=>String(x.id)===$('partiSuz').value);
+const partiIci=()=>veri.filter(g=>g.parti_id===seciliParti()?.id).map(g=>g.id);
+$('pTamamArsiv').onclick=()=>topluIslem('arsivle',veri.filter(g=>g.parti_id===seciliParti()?.id&&TAMAM.includes(grupOf(g))).map(g=>g.id));
+$('pHepsiArsiv').onclick=()=>{const ids=partiIci(),acik=veri.filter(g=>ids.includes(g.id)&&!TAMAM.includes(grupOf(g))).length;if(acik&&!confirm(acik+' gönderi henüz tamamlanmadı. Arşivlenenler otomatik sorgulanmaz. Yine de hepsi arşivlensin mi?'))return;topluIslem('arsivle',ids)};
+$('pHepsiGeri').onclick=()=>topluIslem('geriAl',partiIci());
+$('pArsivSil').onclick=()=>silOnay(partiIci());
+$('pEkleAc').onclick=()=>{$('pEkleForm').hidden=!$('pEkleForm').hidden;if(!$('pEkleForm').hidden)$('pYeni').focus()};
+$('pEkle').onclick=async()=>{
+ const p=seciliParti();if(!p||!$('pYeni').value.trim())return;
+ const r=await istek('/api/ekle',{method:'POST',body:JSON.stringify({metin:$('pYeni').value,firma:$('pFirma').value,parti:p.id})});
+ $('pEkleSonuc').textContent=r.ok?r.eklenen+' gönderi "'+p.ad+'" grubuna eklendi'+(r.hatali?.length?' · eklenemeyen: '+r.hatali.join(', '):''):r.hata;
+ if(r.eklenen){$('pYeni').value='';await yukle()}
+};
+$('pAdForm').onsubmit=async e=>{e.preventDefault();const p=seciliParti();const r=await istek('/api/parti/'+p.id,{method:'POST',body:JSON.stringify({ad:$('pAdYeni').value})});if(!r.ok)alert(r.hata);$('pAdYeni').blur();await yukle()};
+async function partiSil(gonderilerle){
+ const p=seciliParti();if(!p)return;const n=p.aktif+p.arsivde;
+ const soru=gonderilerle?'"'+p.ad+'" ve içindeki '+n+' gönderi (arşivdekiler dahil) KALICI olarak silinecek. Geçmiş ve notlar da gider, geri alınamaz. Emin misin?':'"'+p.ad+'" grubu kaldırılacak. İçindeki '+n+' gönderi silinmez, gruba bağlı olmadan listede kalır. Devam edilsin mi?';
+ if(!confirm(soru))return;
+ const r=await istek('/api/parti/'+p.id+'/sil',{method:'POST',body:JSON.stringify({gonderilerle})});
+ if(!r.ok){alert(r.hata);return}
+ $('partiSuz').value='';await yukle();bildir('"'+p.ad+'" '+(gonderilerle?'ve '+r.gonderi+' gönderisi silindi.':'grubu kaldırıldı; '+r.gonderi+' gönderi listede kaldı.'));
+}
+$('pDagit').onclick=()=>partiSil(false);
+$('pTamSil').onclick=()=>partiSil(true);
+$('partiSuz').onchange=()=>{secili=0;$('pEkleForm').hidden=true;$('pEkleSonuc').textContent='';ciz()};
+$('gorunum').onclick=async()=>{arsivde=!arsivde;secim.clear();secili=0;$('gorunum').setAttribute('aria-pressed',String(arsivde));$('gorunum').textContent=arsivde?'← Liste':'Arşiv';document.body.classList.toggle('arsivde',arsivde);$('hepsi').hidden=arsivde;$('hepsi').parentElement.hidden=arsivde;await yukle()};
+$('secModu').onclick=()=>{secimModu=!secimModu;if(!secimModu)secim.clear();ciz()};
+$('secBitir').onclick=()=>{secimModu=false;secim.clear();ciz()};
+$('secHepsi').onclick=()=>{const ids=gorunen().map(g=>g.id),hepsi=ids.every(id=>secim.has(id));ids.forEach(id=>hepsi?secim.delete(id):secim.add(id));ciz()};
+$('secArsiv').onclick=()=>topluIslem('arsivle',[...secim]);
+$('secGeri').onclick=()=>topluIslem('geriAl',[...secim]);
+$('secCikar').onclick=()=>topluIslem('partidenCikar',[...secim]);
+$('secSil').onclick=()=>silOnay([...secim]);
+$('secTasi').onchange=()=>{const v=$('secTasi').value;$('secTasi').value='';if(v)topluIslem('partiyeTasi',[...secim],{parti:+v})};
+
+async function yukle(){
+ try{
+  const j=await istek('/api/liste'+(arsivde?'?arsiv=1':''));veri=j.gonderiler;partiler=j.partiler||[];
+  for(const id of [...secim])if(!veri.some(g=>g.id===id))secim.delete(id);
+  partiSuzCiz();partiSecenekleri($('eklePartiSec'),'Toplu gönderi: yok',true);partiSecenekleri($('secTasi'),'Toplu gönderiye taşı…');
+  const son=veri.map(x=>x.kontrol).filter(Boolean).sort().at(-1);
+  const bek=Object.entries(j.bekleme||{}).filter(([,t])=>t>Date.now()).map(([f,t])=>firmaAd(f)+' beklemede: '+zaman(t));
+  if(arsivde)bildir('Arşiv · '+veri.length+' gönderi. Arşivdekiler otomatik sorgulanmaz; geri alınabilir.');else bildir(veri.length+' gönderi · son kontrol '+(son?zaman(son):'yok')+(bek.length?' · '+bek.join(', '):''));
+  // firma süzgecinde yalnızca listede olan firmalar
+  const fs=$('firmaSuz'),onceki=fs.value,var_=[...new Set(veri.map(g=>g.firma))];
+  fs.replaceChildren();el(fs,'option','Tüm firmalar').value='';
+  for(const f of firmalar.filter(f=>var_.includes(f.id))){const o=el(fs,'option',f.ad+' ('+veri.filter(g=>g.firma===f.id).length+')');o.value=f.id}
+  fs.value=var_.includes(onceki)?onceki:'';
+  if(j.otomatik){const o=JSON.parse(j.otomatik);$('otoBilgi').textContent='Otomatik sorgu (gündüz 2 saatte bir, otomatik firmaların teslim edilmemişleri): son çalışma '+zaman(o.zaman)+' · '+o.basarili+' başarılı, '+o.hata+' hatalı.'}
+  else $('otoBilgi').textContent='Otomatik sorgu gündüz 2 saatte bir, otomatik sorgusu olan firmaların teslim edilmemiş gönderilerini kontrol eder (yalnızca bulutta).';
+  ciz();
+ }catch(e){$('mesaj').textContent='Liste yüklenemedi: '+e.message}
+}
+
+$('hepsi').onclick=toplu;
+$('durdur').onclick=()=>{durdur=true;$('durdur').disabled=true;setTimeout(()=>$('durdur').disabled=false,3000)};
+$('ara').oninput=ciz;
+$('firmaSuz').onchange=()=>{secili=0;ciz()};
+$('paylas').onclick=async()=>{
+ const taban=suzulmus(),n=sayilar(taban),fs=$('firmaSuz').value;
+ const firmaDagilim=fs?'':[...new Set(taban.map(g=>g.firma))].map(f=>firmaAd(f)+': '+taban.filter(g=>g.firma===f).length).join(' · ');
+ const metin=(fs?firmaAd(fs):'Kargo Takip Merkezi')+' · '+taban.length+' gönderi\n'+GRUPLAR.slice(1).map((g,i)=>g+': '+n[i+1]).filter(s=>!s.endsWith(': 0')).join('\n')+(firmaDagilim&&firmaDagilim.includes('·')?'\n'+firmaDagilim:'')+'\nRapor: '+zaman(Date.now())+' (TSİ)';
+ try{if(navigator.share)await navigator.share({text:metin});else{await navigator.clipboard.writeText(metin);bildir('Özet panoya kopyalandı.')}}catch(e){if(e.name!=='AbortError')prompt('Kopyala',metin)}
+};
+
+// ================= SORGU (tekil/toplu, listeye eklemeden) =================
+let sDur=false;const bulunan=[];
+$('sFirma').onchange=()=>{const f=FIRMA[$('sFirma').value];$('sFirmaBilgi').textContent=f?(f.otomatik?'Bu firmada sonuç doğrudan burada gösterilir.':'Bu firmada otomatik sorgu yok; kod kopyalanıp resmî sayfa açılır. '+(f.uyari||'')):'UPS (1Z…) ve PTT (AB123456789TR) kodları tanınır; diğerlerinde firmayı seç.'};
+$('sSorgula').onclick=async()=>{
+ const kodlar=[...new Set($('sKodlar').value.split(/[\r\n,;]+/).map(s=>s.replace(/\s+/g,'').toUpperCase()).filter(Boolean))].slice(0,100);
+ if(!kodlar.length){$('sKodlar').focus();return}
+ const kutu=$('sSonuc');kutu.replaceChildren();bulunan.length=0;$('sTopluEkleKutu').hidden=true;$('sTopluEkleSonuc').textContent='';
+ const liste=el(kutu,'div',null,'kartlar');liste.style.marginTop='12px';
+ sDur=false;$('sSorgula').disabled=true;$('sDurdur').hidden=kodlar.length<2;
+ try{
+  for(const [i,kod] of kodlar.entries()){
+   if(sDur)break;
+   bildir((i+1)+' / '+kodlar.length+' sorgulanıyor…');
+   const a=el(liste,'article');a.style.setProperty('--r','#8794a8');
+   const ust=el(a,'div',null,'ust');el(ust,'strong',kod);const sag=el(ust,'span',null,'satir');sag.style.gap='4px';
+   const bilgi=el(a,'p','Sorgulanıyor…','ikincil');
+   let r;try{r=await istek('/api/hizli',{method:'POST',body:JSON.stringify({kod,firma:$('sFirma').value})})}catch(e){r={ok:false,hata:e.message}}
+   if(r.firma)firmaRozet(sag,r.firma);
+   if(r.ok){
+    a.style.setProperty('--r',RENK[r.grup]);el(sag,'span',r.grup,'rozet');bilgi.textContent=r.detay;bilgi.className='';
+    if(r.birim)el(a,'p','Teslim birimi: '+r.birim,'ikincil');
+    if(!r.listede)bulunan.push({kod:r.kod,firma:r.firma});
+   }else bilgi.textContent=r.otomatikDegil?'Otomatik sorgu yok · resmî sayfadan bak.':(r.hata||'Sorgu başarısız');
+   if(!r.ok&&!r.otomatikDegil)bilgi.className='hata';
+   if(r.listede)el(a,'p','✔ Takip listende var'+(r.ok?' (durumu güncellendi)':''),'ikincil');
+   const is=el(a,'div',null,'satir islemler');
+   if(r.firma){resmiLink(is,r.firma,r.kod||kod);kopyaDugme(is,r.kod||kod);
+    if(!r.listede&&r.kod){const eb=el(is,'button','Listeye ekle');eb.onclick=async()=>{eb.disabled=true;const x=await istek('/api/ekle',{method:'POST',body:JSON.stringify({metin:r.kod,firma:r.firma})});eb.textContent=x.eklenen?'Eklendi ✔':'Eklenemedi';if(x.eklenen)yukle()}}}
+   if(r.dur)break;
+   if(r.ok||(!r.otomatikDegil&&r.firma&&FIRMA[r.firma]?.otomatik))if(i<kodlar.length-1)await bekle(ARALIK);
+  }
+ }finally{
+  $('sSorgula').disabled=false;$('sDurdur').hidden=true;
+  if(bulunan.length>1)$('sTopluEkleKutu').hidden=false;
+  bildir('Sorgu bitti · '+kodlar.length+' kod');
+ }
+};
+$('sDurdur').onclick=()=>{sDur=true};
+$('sTopluEkle').onclick=async()=>{
+ const metin=bulunan.map(b=>b.kod+';;;;'+b.firma).join('\n');
+ const x=await istek('/api/ekle',{method:'POST',body:JSON.stringify({metin})});
+ $('sTopluEkleSonuc').textContent=x.eklenen+' gönderi listeye eklendi.';if(x.eklenen)yukle();
+};
+
+// ================= DESİ =================
+//DESI-BASLA
+function desiHesapla(paketler,bolen){
+ let desi=0,kg=0,ucretli=0,adet=0;const satirlar=[];
+ for(const p of paketler){
+  const en=+p.en||0,boy=+p.boy||0,yuk=+p.yuk||0,w=Math.max(0,+p.kg||0),a=Math.max(1,Math.floor(+p.adet||1));
+  if(en<=0||boy<=0||yuk<=0){satirlar.push(null);continue}
+  const d=en*boy*yuk/bolen,u=Math.max(d,w);
+  satirlar.push({desi:d,ucretli:u,yuvarli:Math.ceil(u-1e-9),adet:a});
+  desi+=d*a;kg+=w*a;ucretli+=u*a;adet+=a;
+ }
+ return {satirlar,desi,kg,ucretli,yuvarli:satirlar.reduce((t,s)=>t+(s?s.yuvarli*s.adet:0),0),adet};
+}
+//DESI-BITIS
+const ALANLAR=[['en','En (cm)'],['boy','Boy (cm)'],['yuk','Yük. (cm)'],['kg','Ağırlık (kg)'],['adet','Adet']];
+function paketEkle(v={}){
+ const s=el($('desiSatirlar'),'div',null,'paket');
+ for(const [ad,etiket] of ALANLAR){const l=el(s,'label',etiket,'alan');const i=el(l,'input');i.type='number';i.inputMode='decimal';i.min='0';i.step='any';i.name=ad;i.value=v[ad]??(ad==='adet'?1:'');i.oninput=desiCiz}
+ const sil=el(s,'button','✕','sil');sil.setAttribute('aria-label','Koliyi sil');sil.onclick=()=>{s.remove();if(!$('desiSatirlar').children.length)paketEkle();desiCiz()};
+ el(s,'div','','sonuc');
+}
+function paketler(){return [...$('desiSatirlar').children].map(s=>Object.fromEntries([...s.querySelectorAll('input')].map(i=>[i.name,i.value])))}
+let desiMetin='';
+function desiCiz(){
+ const bolen=+$('bolen').value,ps=paketler(),r=desiHesapla(ps,bolen);
+ [...$('desiSatirlar').children].forEach((s,i)=>{const x=r.satirlar[i];s.querySelector('.sonuc').textContent=x?'Koli: '+sayi(x.desi)+' desi · ücretli '+sayi(x.ucretli)+' (yuvarlanmış '+x.yuvarli+')'+(x.adet>1?' × '+x.adet:''):''});
+ const t=$('desiToplam');t.replaceChildren();
+ const kutu=(baslik,deger,sinif)=>{const d=el(t,'div',null,sinif);el(d,'span',baslik,'ikincil');el(d,'b',deger)};
+ kutu('Toplam desi',sayi(r.desi));kutu('Toplam ağırlık (kg)',sayi(r.kg));kutu('Ücretli ağırlık',sayi(r.ucretli)+' → '+r.yuvarli,'buyuk');
+ desiMetin=r.adet?('Desi hesabı (bölen '+bolen+') · '+r.adet+' koli\n'+ps.map((p,i)=>r.satirlar[i]?`${p.en}×${p.boy}×${p.yuk} cm, ${p.kg||0} kg${r.satirlar[i].adet>1?' ×'+r.satirlar[i].adet:''} → ${sayi(r.satirlar[i].desi)} desi`:null).filter(Boolean).join('\n')+'\nToplam: '+sayi(r.desi)+' desi, '+sayi(r.kg)+' kg · Ücretli: '+sayi(r.ucretli)+' (yuvarlanmış '+r.yuvarli+')'):'';
+ try{localStorage.setItem('desi',JSON.stringify({bolen,ps}))}catch{}
+}
+$('bolen').onchange=desiCiz;
+$('paketEkle').onclick=()=>{paketEkle();desiCiz()};
+$('desiTemizle').onclick=()=>{$('desiSatirlar').replaceChildren();paketEkle();desiCiz()};
+$('desiKopyala').onclick=async()=>{if(!desiMetin)return;try{await navigator.clipboard.writeText(desiMetin);bildir('Desi sonucu panoya kopyalandı.')}catch{prompt('Kopyala',desiMetin)}};
+(()=>{let k=null;try{k=JSON.parse(localStorage.getItem('desi'))}catch{}
+ if(k?.ps?.length){$('bolen').value=String(k.bolen||3000);k.ps.forEach(paketEkle)}else paketEkle();desiCiz()})();
+
+// ================= AYARLAR =================
+let ayar={},sonSekme='takip';
+$('ayarAc').onclick=async()=>{
+ const acik=$('ayarAc').getAttribute('aria-pressed')!=='true';
+ if(!acik){document.querySelector(`nav [data-sekme="${sonSekme}"]`).click();return}
+ sonSekme=document.querySelector('nav [aria-selected=true]')?.dataset.sekme||sonSekme;
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected','false'));
+ $('ayarAc').setAttribute('aria-pressed','true');
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='s-ayarlar');
+ history.replaceState(null,'','#ayarlar');await ayarYukle();
+};
+async function ayarYukle(){
+ try{ayar=await istek('/api/ayarlar')}catch(e){$('aySonuc').textContent='Ayarlar okunamadı: '+e.message;return}
+ $('ayPin').checked=ayar.pin;$('ayPin').disabled=!ayar.pinTanimli;$('ayPinUyari').hidden=ayar.pin;$('cikisKutu').hidden=!ayar.pin;
+ $('ayOto').checked=ayar.otomatik;$('ayPinForm').hidden=true;
+}
+// Şifre anahtarı: önce mevcut PIN sorulur, doğrulanınca değişir
+$('ayPin').onchange=()=>{$('ayPin').checked=ayar.pin;$('ayPinForm').hidden=false;$('ayPinGir').value='';$('ayPinGir').focus();
+ $('ayPinOnay').textContent=ayar.pin?'Şifreyi kapat':'Şifreyi aç';$('aySonuc').textContent=''};
+$('ayPinVazgec').onclick=()=>{$('ayPinForm').hidden=true};
+$('ayPinForm').onsubmit=async e=>{e.preventDefault();
+ const r=await istek('/api/ayarlar',{method:'POST',body:JSON.stringify({pin:!ayar.pin,mevcutPin:$('ayPinGir').value})}).catch(x=>({ok:false,hata:x.message}));
+ if(!r.ok){$('aySonuc').textContent=r.hata;$('ayPinGir').select();return}
+ $('aySonuc').textContent=ayar.pin?'Açılış şifresi kapatıldı.':'Açılış şifresi açıldı. Bir sonraki açılışta PIN sorulacak.';
+ await ayarYukle();
+};
+$('ayOto').onchange=async()=>{const r=await istek('/api/ayarlar',{method:'POST',body:JSON.stringify({otomatik:$('ayOto').checked})}).catch(x=>({ok:false,hata:x.message}));
+ $('aySonuc').textContent=r.ok?('Otomatik sorgu '+($('ayOto').checked?'açıldı.':'kapatıldı.')):r.hata;await ayarYukle()};
+
+// ================= DİĞER =================
+$('ekle').onclick=async()=>{
+ const ps=$('eklePartiSec').value,yeniAd=$('ekleYeniParti').value.trim();
+ if(ps==='yeni'&&!yeniAd){$('ekleYeniParti').focus();return}
+ const r=await istek('/api/ekle',{method:'POST',body:JSON.stringify({metin:$('yeni').value,firma:$('ekleFirma').value,...(ps==='yeni'?{yeniParti:yeniAd}:ps?{parti:+ps}:{})})});
+ if(!r.ok){$('ekleSonuc').textContent=r.hata;return}
+ $('ekleSonuc').textContent=r.eklenen+' gönderi eklendi/güncellendi'+(r.parti&&r.eklenen?' (toplu gönderiye bağlandı)':'')+(r.hatali?.length?' · eklenemeyen: '+r.hatali.join(', '):'');
+ if(r.eklenen&&ps==='yeni'){$('ekleYeniParti').value='';$('ekleYeniParti').hidden=true;await yukle();$('eklePartiSec').value=String(r.parti);return}
+ if(r.eklenen){$('yeni').value='';await yukle()}
+};
+$('eklePartiSec').onchange=()=>{$('ekleYeniParti').hidden=$('eklePartiSec').value!=='yeni';if(!$('ekleYeniParti').hidden)$('ekleYeniParti').focus()};
+function firmaTablosu(){
+ const t=$('firmaTablo');t.replaceChildren();
+ for(const f of firmalar){const tr=el(t,'tr');firmaRozet(el(tr,'td'),f.id);el(tr,'td',f.otomatik?'Otomatik sorgu':'Resmî sayfa'+(f.link.includes('{kod}')?' (kod hazır)':' (kod kopyalanır)'),f.otomatik?'':'ikincil');el(tr,'td',f.uyari,'ikincil')}
+}
+
+// ---------- Başlat ----------
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!calisiyor)yukle()});
+(async()=>{
+ try{const j=await istek('/api/firmalar');firmalar=j.firmalar;FIRMA=Object.fromEntries(firmalar.map(f=>[f.id,f]))}catch(e){$('mesaj').textContent='Firma listesi alınamadı: '+e.message;return}
+ firmaSecenekleri($('sFirma'),'Firmayı koddan tanı');firmaSecenekleri($('ekleFirma'),'Firma: koddan tanı');firmaSecenekleri($('pFirma'),'Firma: koddan tanı');
+ try{const s=localStorage.getItem('sonFirma');if(s&&FIRMA[s]){$('sFirma').value=s;$('ekleFirma').value=s;$('pFirma').value=s}}catch{}
+ for(const id of ['sFirma','ekleFirma','pFirma'])$(id).addEventListener('change',e=>{try{localStorage.setItem('sonFirma',e.target.value)}catch{}});
+ $('sFirma').onchange();firmaTablosu();
+ const h=location.hash.slice(1);if(h==='ayarlar')$('ayarAc').click();else if(h)document.querySelector(`nav [data-sekme="${CSS.escape(h)}"]`)?.click();
+ await yukle();
+})();
+})();
+</script>
+</main></html>

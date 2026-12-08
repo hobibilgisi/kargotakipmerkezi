@@ -1,0 +1,16 @@
+{
+  "name": "kargotakipmerkezi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "yerel": "wrangler dev --local --port 8788",
+    "yerel-db": "wrangler d1 migrations apply kargo-merkez --local && wrangler d1 execute kargo-merkez --local --file=araclar/seed.sql",
+    "test": "node araclar/test.mjs",
+    "test-canli": "node araclar/test-cozumleyici.mjs",
+    "yayinla": "wrangler d1 migrations apply kargo-merkez --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

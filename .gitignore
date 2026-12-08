@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env*
+# Gerçek gönderi verisi depoya girmez (herkese açık depo)
+kaynak/
+araclar/seed.sql
+*.xlsx
+*.sqlite3

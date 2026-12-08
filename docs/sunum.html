@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kargo Takip Merkezi · Mühendislik Sunumu</title>
+<style>
+:root{
+ --lacivert:#1b2d4f;--lacivert2:#2c4470;--turuncu:#e8892f;--turuncu-acik:#ffe6cc;--zemin:#f4f6fa;--kart:#fff;
+ --metin:#1b2d4f;--soluk:#5a6880;--cizgi:#c9d1de;--yesil:#1f8a57;--mavi:#2b6cb0;--kirmizi:#c2552a;--mor:#7d4bb0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1a2e;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--metin)}
+#sahne{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;transform:translate(-50%,-50%) scale(var(--olcek,1))}
+.slayt{position:absolute;inset:0;background:var(--zemin);border-radius:14px;padding:56px 72px 64px;display:none;flex-direction:column;overflow:hidden}
+.slayt.aktif{display:flex}
+.slayt h2{font-size:40px;margin:0 0 6px;letter-spacing:-.5px}
+.slayt .ust{font-size:15px;font-weight:700;letter-spacing:2px;color:var(--turuncu);text-transform:uppercase;margin-bottom:4px}
+.slayt .alt{font-size:20px;color:var(--soluk);margin:0 0 22px;max-width:1000px}
+.slayt p,.slayt li{font-size:21px;line-height:1.45}
+.icerik{flex:1;display:flex;gap:36px;min-height:0}
+.sutun{flex:1;min-width:0}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px 20px}
+.kavram{background:#eef3fb;border-left:6px solid var(--mavi);border-radius:10px;padding:12px 18px;font-size:18px;line-height:1.45}
+.kavram b{color:var(--mavi)}
+.ders{background:var(--turuncu-acik);border-left:6px solid var(--turuncu);border-radius:10px;padding:12px 18px;font-size:18px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--cizgi);vertical-align:top}
+th{background:#e7ecf4;font-size:15px;letter-spacing:.3px}
+code{font-family:ui-monospace,Consolas,monospace;background:#e7ecf4;border-radius:5px;padding:1px 6px;font-size:.92em}
+pre{font-family:ui-monospace,Consolas,monospace;font-size:17px;line-height:1.5;background:#14213a;color:#e6edf7;border-radius:12px;padding:16px 20px;margin:0;white-space:pre}
+pre .y{color:#8fa3c0}pre .t{color:#ffb36b}pre .g{color:#7fd6a6}
+svg{width:100%;height:100%;display:block}
+svg text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:var(--metin)}
+.no{position:absolute;right:28px;bottom:20px;font-size:14px;color:var(--soluk)}
+.kaynak{position:absolute;left:72px;bottom:20px;font-size:14px;color:var(--soluk)}
+#ilerleme{position:fixed;left:0;bottom:0;height:4px;background:var(--turuncu);transition:width .25s}
+#ipucu{position:fixed;right:14px;bottom:10px;color:#8fa3c0;font-size:13px}
+/* kapak */
+.kapak{background:linear-gradient(135deg,#1b2d4f 0%,#2c4470 60%,#3b5486 100%);color:#fff;justify-content:center}
+.kapak h1{font-size:72px;margin:0;letter-spacing:-1.5px}
+.kapak .ust{color:#ffb36b}
+.kapak p{color:#d6deeb;font-size:24px}
+.rozetler{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.rozetler span{border:1px solid #6d84ad;border-radius:99px;padding:6px 14px;font-size:16px;color:#e6edf7}
+.adimlar{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.adimlar .kart .n{display:block;font-size:34px;font-weight:700;color:var(--turuncu)}
+.adimlar .kart{font-size:18px;line-height:1.4}
+@media print{
+ html,body{background:#fff}#sahne{position:static;transform:none;width:auto;height:auto}
+ .slayt{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;border-radius:0}
+ #ilerleme,#ipucu{display:none}
+ @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="sahne">
+
+<!-- 1 · KAPAK -->
+<section class="slayt kapak">
+ <div class="ust">Proje sunumu · 05.12.2026</div>
+ <h1>Kargo Takip Merkezi</h1>
+ <p style="max-width:900px">Birden çok kargo firmasındaki gönderileri tek panelden takip eden, telefondan kullanılan bir web uygulaması.<br>Bir yazılım mühendisinin ve sistem mimarının gözüyle: <b>ne yaptık, neden böyle yaptık?</b></p>
+ <div class="rozetler"><span>Cloudflare Workers</span><span>D1 · SQLite</span><span>Cron</span><span>Saf HTML/CSS/JS</span><span>PWA</span><span>Python stdlib</span><span>Claude Code</span></div>
+ <p style="font-size:17px;color:#9fb0cc;margin-top:40px">← → tuşları, boşluk ya da kaydırma ile ilerleyin · Ayrıntılı metin: docs/RAPOR.md</p>
+</section>
+
+<!-- 2 · HİKÂYE -->
+<section class="slayt">
+ <div class="ust">Hikâye</div>
+ <h2>Üç dönem, bir ana ders: kök neden</h2>
+ <p class="alt">İlk deneme kodda değil ağda takıldı. Sorunu çözen, belirtiyi değil nedeni aramak oldu.</p>
+ <div style="flex:1">
+ <svg viewBox="0 0 1136 400" role="img" aria-label="Üç dönemlik zaman çizelgesi">
+  <line x1="40" y1="70" x2="1100" y2="70" stroke="#c9d1de" stroke-width="4"/>
+  <g>
+   <circle cx="180" cy="70" r="16" fill="#8794a8"/>
+   <text x="180" y="30" text-anchor="middle" font-size="20" font-weight="700">Codex dönemi</text>
+   <rect x="40" y="110" width="290" height="270" rx="14" fill="#fff" stroke="#c9d1de"/>
+   <text x="60" y="148" font-size="18" font-weight="700">Ne oldu?</text>
+   <text x="60" y="176" font-size="17">Masaüstü takip aracı yazıldı.</text>
+   <text x="60" y="200" font-size="17">Buluta taşınınca sorgular</text>
+   <text x="60" y="224" font-size="17">zaman aşımına düştü.</text>
+   <text x="60" y="268" font-size="18" font-weight="700" fill="#c2552a">Kök neden</text>
+   <text x="60" y="296" font-size="17">selfservis.yurticikargo.com</text>
+   <text x="60" y="320" font-size="17">Cloudflare IP'lerini</text>
+   <text x="60" y="344" font-size="17">engelliyordu (HTTP 522).</text>
+  </g>
+  <g>
+   <circle cx="568" cy="70" r="16" fill="#2b6cb0"/>
+   <text x="568" y="30" text-anchor="middle" font-size="20" font-weight="700">kargo_takibi · 04.12</text>
+   <rect x="423" y="110" width="290" height="270" rx="14" fill="#fff" stroke="#c9d1de"/>
+   <text x="443" y="148" font-size="18" font-weight="700">Teşhis + çözüm</text>
+   <text x="443" y="176" font-size="17">Yurtiçi ana sitesinin JSON</text>
+   <text x="443" y="200" font-size="17">servisi buluttan erişilebilir.</text>
+   <text x="443" y="224" font-size="17">Worker + D1 ile yeniden yazıldı.</text>
+   <text x="443" y="268" font-size="18" font-weight="700" fill="#1f8a57">Sonuç</text>
+   <text x="443" y="296" font-size="17">45/45 sorgu başarılı.</text>
+   <text x="443" y="320" font-size="17">Mobilde her gün kullanılıyor</text>
+   <text x="443" y="344" font-size="17">(bu projede DOKUNULMADI).</text>
+  </g>
+  <g>
+   <circle cx="956" cy="70" r="16" fill="#e8892f"/>
+   <text x="956" y="30" text-anchor="middle" font-size="20" font-weight="700">kargo_merkez · 04–05.12</text>
+   <rect x="806" y="110" width="300" height="270" rx="14" fill="#fff" stroke="#e8892f" stroke-width="2"/>
+   <text x="826" y="148" font-size="18" font-weight="700">Bağımsız kopya</text>
+   <text x="826" y="176" font-size="17">12 firma · tekil/toplu sorgu</text>
+   <text x="826" y="200" font-size="17">desi hesabı · ayrı Worker,</text>
+   <text x="826" y="224" font-size="17">ayrı D1, ayrı çerez.</text>
+   <text x="826" y="268" font-size="18" font-weight="700" fill="#e8892f">Temizlik</text>
+   <text x="826" y="296" font-size="17">Codex dosyaları ve yolları</text>
+   <text x="826" y="320" font-size="17">silindi; veri doğrudan</text>
+   <text x="826" y="344" font-size="17">Yurtiçi Excel'inden.</text>
+  </g>
+ </svg>
+ </div>
+ <div class="ders"><b>Mühendis dersi:</b> "Neden olmuyor?" sorusunu cevap ağ, kod ya da veri katmanından birini işaret edene kadar sorun. Kod doğru olabilir, ama yol kapalı olabilir.</div>
+ <div class="no"></div>
+</section>
+
+<!-- 3 · MİMARİ -->
+<section class="slayt">
+ <div class="ust">Mimari</div>
+ <h2>Üç parça: istemci, sunucu, veritabanı</h2>
+ <p class="alt">Sunucu kiralamıyoruz: Cloudflare kodumuzu her istekte çalıştırıyor (sunucusuz / serverless).</p>
+ <div style="flex:1">
+ <svg viewBox="0 0 1136 470" role="img" aria-label="Sistem mimarisi diyagramı">
+  <defs>
+   <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2c4470"/></marker>
+   <marker id="okT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8892f"/></marker>
+  </defs>
+  <!-- telefon -->
+  <rect x="20" y="120" width="170" height="270" rx="26" fill="#fff" stroke="#1b2d4f" stroke-width="3"/>
+  <rect x="38" y="150" width="134" height="200" rx="6" fill="#eef3fb"/>
+  <text x="105" y="200" text-anchor="middle" font-size="19" font-weight="700">app.html</text>
+  <text x="105" y="228" text-anchor="middle" font-size="15" fill="#5a6880">ekran + desi</text>
+  <text x="105" y="252" text-anchor="middle" font-size="15" fill="#5a6880">localStorage</text>
+  <text x="105" y="420" text-anchor="middle" font-size="18" font-weight="700">İstemci</text>
+  <text x="105" y="444" text-anchor="middle" font-size="15" fill="#5a6880">telefon / tarayıcı</text>
+  <!-- cloudflare kutusu -->
+  <rect x="280" y="30" width="600" height="420" rx="18" fill="#fff7ee" stroke="#e8892f" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="300" y="62" font-size="18" font-weight="700" fill="#b8651a">Cloudflare</text>
+  <!-- worker -->
+  <rect x="320" y="90" width="330" height="230" rx="14" fill="#fff" stroke="#1b2d4f" stroke-width="2.5"/>
+  <text x="340" y="124" font-size="21" font-weight="700">Worker  "kargotakipmerkezi"</text>
+  <text x="340" y="160" font-size="16">worker.js  ·  giriş, oturum, güvenlik</text>
+  <text x="340" y="186" font-size="16">/api/…  liste · sorgu · not · durum · csv</text>
+  <rect x="340" y="204" width="140" height="40" rx="8" fill="#eef3fb"/><text x="410" y="230" text-anchor="middle" font-size="16">firmalar.js</text>
+  <rect x="496" y="204" width="134" height="40" rx="8" fill="#eef3fb"/><text x="563" y="230" text-anchor="middle" font-size="16">yurtici.js</text>
+  <line x1="480" y1="224" x2="494" y2="224" stroke="#2c4470" stroke-width="2" marker-end="url(#ok)"/>
+  <text x="340" y="284" font-size="16">fetch()  ← her HTTP isteği</text>
+  <text x="340" y="306" font-size="16">scheduled()  ← cron</text>
+  <!-- cron -->
+  <rect x="700" y="262" width="150" height="76" rx="14" fill="#fff" stroke="#7d4bb0" stroke-width="2"/>
+  <text x="775" y="294" text-anchor="middle" font-size="18" font-weight="700" fill="#7d4bb0">Cron</text>
+  <text x="775" y="320" text-anchor="middle" font-size="14" fill="#5a6880">08–20 · 2 saatte bir</text>
+  <line x1="700" y1="300" x2="656" y2="300" stroke="#7d4bb0" stroke-width="2.5" marker-end="url(#ok)"/>
+  <!-- d1 -->
+  <path d="M370 372 a115 16 0 0 0 230 0 v50 a115 16 0 0 1 -230 0z" fill="#e7ecf4" stroke="#1b2d4f" stroke-width="2"/>
+  <ellipse cx="485" cy="372" rx="115" ry="16" fill="#f4f6fa" stroke="#1b2d4f" stroke-width="2"/>
+  <text x="485" y="412" text-anchor="middle" font-size="18" font-weight="700">D1 (SQLite)</text>
+  <line x1="485" y1="326" x2="485" y2="352" stroke="#2c4470" stroke-width="2.5" marker-end="url(#ok)" marker-start="url(#ok)"/>
+  <text x="620" y="400" font-size="15" fill="#5a6880">gönderi · durum · geçmiş</text>
+  <text x="620" y="422" font-size="15" fill="#5a6880">oturum · deneme · ayar</text>
+  <!-- istemci <-> worker -->
+  <line x1="192" y1="200" x2="318" y2="200" stroke="#2c4470" stroke-width="3" marker-end="url(#ok)"/>
+  <line x1="318" y1="250" x2="192" y2="250" stroke="#2c4470" stroke-width="3" marker-end="url(#ok)"/>
+  <text x="255" y="190" text-anchor="middle" font-size="14" fill="#5a6880">HTTPS istek</text>
+  <text x="255" y="272" text-anchor="middle" font-size="14" fill="#5a6880">JSON yanıt</text>
+  <!-- yurtiçi -->
+  <rect x="940" y="170" width="180" height="120" rx="14" fill="#fff" stroke="#1f4e9a" stroke-width="2.5"/>
+  <text x="1030" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#1f4e9a">Yurtiçi Kargo</text>
+  <text x="1030" y="236" text-anchor="middle" font-size="14" fill="#5a6880">resmî JSON servisi</text>
+  <text x="1030" y="260" text-anchor="middle" font-size="13" fill="#5a6880">www.yurticikargo.com</text>
+  <line x1="652" y1="224" x2="936" y2="224" stroke="#e8892f" stroke-width="3" marker-end="url(#okT)"/>
+  <text x="790" y="214" text-anchor="middle" font-size="14" fill="#b8651a">sorgu (2,5 sn arayla)</text>
+  <rect x="940" y="320" width="180" height="80" rx="14" fill="#fff" stroke="#c9d1de" stroke-dasharray="6 5"/>
+  <text x="1030" y="354" text-anchor="middle" font-size="16" font-weight="700" fill="#5a6880">Diğer 11 firma</text>
+  <text x="1030" y="378" text-anchor="middle" font-size="13" fill="#5a6880">resmî sayfa bağlantısı</text>
+ </svg>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 4 · İSTEK YOLCULUĞU -->
+<section class="slayt">
+ <div class="ust">Bir isteğin yolculuğu</div>
+ <h2>"Sorgula" düğmesine basınca ne olur?</h2>
+ <p class="alt">Her ok bir ağ ya da veritabanı çağrısı. Önce güvenlik denetimleri, sonra asıl iş, en son kayıt.</p>
+ <div style="flex:1">
+ <svg viewBox="0 0 1136 480" role="img" aria-label="Sıralı istek diyagramı">
+  <defs><marker id="o2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2c4470"/></marker></defs>
+  <g font-size="18" font-weight="700" text-anchor="middle">
+   <rect x="40" y="0" width="160" height="44" rx="10" fill="#1b2d4f"/><text x="120" y="29" fill="#fff" style="fill:#fff">Telefon</text>
+   <rect x="340" y="0" width="160" height="44" rx="10" fill="#1b2d4f"/><text x="420" y="29" style="fill:#fff">Worker</text>
+   <rect x="660" y="0" width="160" height="44" rx="10" fill="#1b2d4f"/><text x="740" y="29" style="fill:#fff">D1</text>
+   <rect x="940" y="0" width="160" height="44" rx="10" fill="#1f4e9a"/><text x="1020" y="29" style="fill:#fff">Yurtiçi</text>
+  </g>
+  <g stroke="#c9d1de" stroke-width="2" stroke-dasharray="5 5"><line x1="120" y1="44" x2="120" y2="470"/><line x1="420" y1="44" x2="420" y2="470"/><line x1="740" y1="44" x2="740" y2="470"/><line x1="1020" y1="44" x2="1020" y2="470"/></g>
+  <g stroke="#2c4470" stroke-width="2.2" marker-end="url(#o2)">
+   <line x1="120" y1="80" x2="414" y2="80"/>
+   <line x1="420" y1="150" x2="734" y2="150"/>
+   <line x1="420" y1="200" x2="734" y2="200"/>
+   <line x1="420" y1="250" x2="1014" y2="250"/>
+   <line x1="1020" y1="290" x2="426" y2="290"/>
+   <line x1="420" y1="370" x2="734" y2="370"/>
+   <line x1="420" y1="440" x2="126" y2="440"/>
+  </g>
+  <g font-size="16">
+   <text x="140" y="70">POST /api/g/7/sorgula</text>
+   <text x="436" y="115" fill="#c2552a">① Origin bizim mi? (CSRF)</text>
+   <text x="436" y="140">② oturum geçerli mi?</text>
+   <text x="436" y="190">③ gönderi var mı · firma beklemede mi?</text>
+   <text x="436" y="240">④ resmî servise sor (15 sn zaman aşımı)</text>
+   <text x="436" y="282">JSON {Id, ShipmentStatus, …}</text>
+   <text x="436" y="318" fill="#1f8a57">⑤ cozJson: ortak biçime çevir, kodu doğrula</text>
+   <text x="436" y="342" fill="#1f8a57">⑥ eski durumla karşılaştır</text>
+   <text x="436" y="362">⑦ UPSERT durum + (değiştiyse) INSERT geçmiş</text>
+   <text x="140" y="430">{ok, kayit, degisti} → kart yeniden çizilir</text>
+  </g>
+ </svg>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 5 · TEKNOLOJİ YIĞINI -->
+<section class="slayt">
+ <div class="ust">Teknoloji yığını</div>
+ <h2>Neler kullandık, neden onları?</h2>
+ <p class="alt">Çalışma anında sıfır dış kütüphane. Her bağımlılık bir bakım yüküdür; sadelik bilinçli bir tercih.</p>
+ <table>
+  <tr><th style="width:21%">Katman</th><th style="width:25%">Teknoloji</th><th>Neden</th><th style="width:27%">Alternatif</th></tr>
+  <tr><td>Çalışma ortamı</td><td><b>Cloudflare Workers</b></td><td>Sunucu yönetimi yok, HTTPS ve cron yerleşik, ücretsiz katman yeterli</td><td>VPS + Node.js, Vercel</td></tr>
+  <tr><td>Veritabanı</td><td><b>D1</b> (SQLite)</td><td>Worker'a tek satırla bağlanır; SQL her yerde geçerli bilgi</td><td>KV, PostgreSQL</td></tr>
+  <tr><td>Zamanlayıcı</td><td><b>Cron Triggers</b></td><td>PC kapalıyken de çalışır</td><td>Görev Zamanlayıcı (PC açık olmalı)</td></tr>
+  <tr><td>Sunucu dili</td><td><b>JavaScript</b> (ES modülleri)</td><td>Workers'ın ana dili, tarayıcıyla aynı dil</td><td>TypeScript</td></tr>
+  <tr><td>Arayüz</td><td><b>Saf HTML/CSS/JS</b> + PWA</td><td>Tek dosya, derleme yok, hızlı açılır, ana ekrana eklenir</td><td>React, Vue, yerel uygulama</td></tr>
+  <tr><td>Geliştirme</td><td><b>Wrangler 4</b> · workerd/Miniflare</td><td>Yerelde birebir Cloudflare ortamı, yayın, D1 komutları</td><td>cf CLI (beta)</td></tr>
+  <tr><td>Veri hazırlama</td><td><b>Python</b> stdlib (zipfile, re)</td><td>.xlsx = ZIP içinde XML; kütüphanesiz okunur</td><td>openpyxl, pandas</td></tr>
+  <tr><td>Test</td><td><b>node:assert</b></td><td>Ek test çatısı gerekmez</td><td>Vitest, Jest</td></tr>
+  <tr><td>AI aracı</td><td><b>Claude Code</b></td><td>Okuma, araştırma, kodlama, test, yayın, belgeleme</td><td>—</td></tr>
+ </table>
+ <div class="no"></div>
+</section>
+
+<!-- 6 · VERİTABANI GEREKLİ Mİ -->
+<section class="slayt">
+ <div class="ust">Mimari karar</div>
+ <h2>Veritabanı gerekli mi?</h2>
+ <p class="alt">"Hangi teknoloji?" diye başlamayın. Önce <b>veri nerede yaşamalı, kim yazıyor, kim okuyor, ne kadar süre?</b> diye sorun.</p>
+ <div class="icerik">
+  <div class="sutun">
+   <svg viewBox="0 0 520 400" role="img" aria-label="Karar ağacı">
+    <g font-size="16">
+     <rect x="10" y="0" width="500" height="54" rx="10" fill="#fff" stroke="#c9d1de"/><text x="26" y="33">Veri birden çok cihazdan görülecek mi?</text><text x="470" y="33" font-weight="700" fill="#1f8a57">Evet</text>
+     <rect x="10" y="68" width="500" height="54" rx="10" fill="#fff" stroke="#c9d1de"/><text x="26" y="101">Kullanıcı yokken veri değişecek mi? (cron)</text><text x="470" y="101" font-weight="700" fill="#1f8a57">Evet</text>
+     <rect x="10" y="136" width="500" height="54" rx="10" fill="#fff" stroke="#c9d1de"/><text x="26" y="169">Geçmiş tutulacak mı?</text><text x="470" y="169" font-weight="700" fill="#1f8a57">Evet</text>
+     <rect x="10" y="204" width="500" height="54" rx="10" fill="#fff" stroke="#c9d1de"/><text x="26" y="237">Veriler arasında ilişki / süzme var mı?</text><text x="470" y="237" font-weight="700" fill="#1f8a57">Evet</text>
+     <path d="M260 268 v30" stroke="#2c4470" stroke-width="3"/><path d="M250 290 l10 14 l10 -14z" fill="#2c4470"/>
+     <rect x="60" y="312" width="400" height="72" rx="14" fill="#1b2d4f"/>
+     <text x="260" y="344" text-anchor="middle" font-size="20" font-weight="700" style="fill:#fff">Sunucuda, ilişkisel, kalıcı</text>
+     <text x="260" y="370" text-anchor="middle" font-size="17" style="fill:#ffb36b">→ D1 (SQLite)</text>
+    </g>
+   </svg>
+  </div>
+  <div class="sutun">
+   <table>
+    <tr><th>Seçenek</th><th>Ne zaman uygun?</th></tr>
+    <tr><td><code>localStorage</code></td><td>Tek cihaz, sunucu işi yok → <b>desi hesabı</b> burada ✅</td></tr>
+    <tr><td>Workers KV</td><td>Çok okunan, az yazılan, ilişkisiz (ayar, önbellek). Yazınca ~60 sn'de yayılır</td></tr>
+    <tr><td><b>D1</b></td><td>İlişkili, sorgulanan veri → <b>gönderiler</b> burada ✅</td></tr>
+    <tr><td>Durable Objects</td><td>Gerçek zamanlı ortak durum (sohbet, canlı sayaç)</td></tr>
+    <tr><td>PostgreSQL</td><td>Büyük veri, çok servis, gelişmiş SQL</td></tr>
+   </table>
+   <div class="kavram" style="margin-top:14px">Aynı projede <b>iki farklı cevap</b> çıktı: gönderiler D1'de, desi girişi telefonda. Doğru mimari, her veri için ayrı karar vermektir.</div>
+  </div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 7 · VERİ MODELİ -->
+<section class="slayt">
+ <div class="ust">Veri modeli</div>
+ <h2>Üç ana tablo, üç tasarım kararı</h2>
+ <div class="icerik">
+  <div class="sutun" style="flex:1.25">
+   <svg viewBox="0 0 640 470" role="img" aria-label="Varlık ilişki diyagramı">
+    <g font-size="15">
+     <rect x="10" y="10" width="270" height="300" rx="12" fill="#fff" stroke="#1b2d4f" stroke-width="2"/>
+     <rect x="10" y="10" width="270" height="42" rx="12" fill="#1b2d4f"/><text x="145" y="38" text-anchor="middle" font-size="19" font-weight="700" style="fill:#fff">gonderi</text>
+     <text x="26" y="80"><tspan font-weight="700">id</tspan>  PK · otomatik sayı</text>
+     <text x="26" y="108">firma  'yurtici', 'aras'…</text>
+     <text x="26" y="136">kod  gönderi kodu</text>
+     <text x="26" y="164">belge · alici · il</text>
+     <text x="26" y="192">adet · cikis</text>
+     <text x="26" y="220">sira · eklendi</text>
+     <text x="26" y="248">arsiv  0/1 (yumuşak silme)</text>
+     <rect x="20" y="262" width="250" height="34" rx="8" fill="#ffe6cc"/><text x="145" y="285" text-anchor="middle" font-weight="700">UNIQUE(firma, kod)</text>
+
+     <rect x="370" y="10" width="260" height="230" rx="12" fill="#fff" stroke="#1b2d4f" stroke-width="2"/>
+     <rect x="370" y="10" width="260" height="42" rx="12" fill="#2b6cb0"/><text x="500" y="38" text-anchor="middle" font-size="19" font-weight="700" style="fill:#fff">durum</text>
+     <text x="386" y="80"><tspan font-weight="700">gid</tspan>  PK = gonderi.id</text>
+     <text x="386" y="108">grup  (4 gruptan biri)</text>
+     <text x="386" y="136">detay · birim · teslim</text>
+     <text x="386" y="164">kontrol  son bakış</text>
+     <text x="386" y="192">degisti  son değişim</text>
+     <text x="386" y="220">kaynak  sorgu/otomatik/elle</text>
+
+     <rect x="370" y="290" width="260" height="170" rx="12" fill="#fff" stroke="#1b2d4f" stroke-width="2"/>
+     <rect x="370" y="290" width="260" height="42" rx="12" fill="#7d4bb0"/><text x="500" y="318" text-anchor="middle" font-size="19" font-weight="700" style="fill:#fff">gecmis</text>
+     <text x="386" y="358"><tspan font-weight="700">id</tspan> · gid · zaman</text>
+     <text x="386" y="386">grup · detay · kaynak · notu</text>
+     <text x="386" y="414">INDEX(gid, zaman)</text>
+     <text x="386" y="442" fill="#7d4bb0" font-weight="700">yalnızca eklenir</text>
+
+     <path d="M280 80 H370" stroke="#2c4470" stroke-width="2.5"/>
+     <text x="290" y="70" font-size="14" fill="#5a6880">1</text><text x="346" y="70" font-size="14" fill="#5a6880">0..1</text>
+     <path d="M280 200 H325 V360 H370" fill="none" stroke="#2c4470" stroke-width="2.5"/>
+     <text x="290" y="190" font-size="14" fill="#5a6880">1</text><text x="346" y="352" font-size="14" fill="#5a6880">0..n</text>
+
+     <text x="10" y="360" font-size="14" fill="#5a6880">Yardımcı tablolar:</text>
+     <text x="10" y="384" font-size="14" fill="#5a6880">oturum (token özeti, bitiş)</text>
+     <text x="10" y="406" font-size="14" fill="#5a6880">deneme (yanlış PIN sayacı)</text>
+     <text x="10" y="428" font-size="14" fill="#5a6880">ayar (bekleme, son cron)</text>
+    </g>
+   </svg>
+  </div>
+  <div class="sutun" style="display:flex;flex-direction:column;gap:12px">
+   <div class="kavram"><b>1 · Yapay anahtar + doğal tekillik.</b> İki firma aynı kodu üretebilir. Her satıra kalıcı bir <code>id</code> verilir; "aynı firmada aynı kod bir kez" kuralını <code>UNIQUE</code> korur.</div>
+   <div class="kavram"><b>2 · Anlık görüntü ↔ olay kaydı.</b> <code>durum</code> "şu an ne?" sorusunu cevaplar, <code>gecmis</code> "neler oldu?" sorusunu. Geçmişe yalnızca durum <i>değişince</i> yazılır (banka: bakiye ↔ hareketler).</div>
+   <div class="kavram"><b>3 · Yumuşak silme.</b> "Listeden kaldır" silmez, <code>arsiv=1</code> yapar. Geçmiş korunur, geri alınabilir.</div>
+   <div class="ders"><b>Göç (migration):</b> Şema numaralı SQL dosyalarıyla değişir; şema da kod gibi sürümlenir.</div>
+  </div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 8 · DURUM GRUPLAMA -->
+<section class="slayt">
+ <div class="ust">Algoritma · grupBul</div>
+ <h2>Serbest metinden 4 gruba: kuralların sırası önemli</h2>
+ <p class="alt">"TESLİM EDİLEMEDİ(İADE İSTEĞİ)" hem "iade" hem "edilemedi" içerir. Kuralların sırası ve istisnalar doğru grubu belirler.</p>
+ <div style="flex:1">
+ <svg viewBox="0 0 1136 430" role="img" aria-label="Durum gruplama akış şeması">
+  <defs><marker id="o3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2c4470"/></marker></defs>
+  <g font-size="16">
+   <rect x="10" y="20" width="220" height="70" rx="12" fill="#1b2d4f"/><text x="120" y="50" text-anchor="middle" font-weight="700" style="fill:#fff">Durum metni</text><text x="120" y="74" text-anchor="middle" font-size="14" style="fill:#d6deeb">tr-TR küçült, boşluk sadeleştir</text>
+   <line x1="230" y1="55" x2="246" y2="55" stroke="#2c4470" stroke-width="2.5" marker-end="url(#o3)"/>
+   <polygon points="420,0 600,55 420,110 250,55" fill="#fff" stroke="#2c4470" stroke-width="2"/>
+   <text x="425" y="46" text-anchor="middle" font-size="14">"iade" ve ("edildi" | "teslim")</text>
+   <text x="425" y="68" text-anchor="middle" font-size="14">ve "süre" yok ve "isteği" yok?</text>
+   <line x1="600" y1="55" x2="836" y2="55" stroke="#2c4470" stroke-width="2.5" marker-end="url(#o3)"/><text x="630" y="45" font-weight="700" fill="#1f8a57">evet</text>
+   <rect x="840" y="25" width="250" height="60" rx="12" fill="#7d4bb0"/><text x="965" y="62" text-anchor="middle" font-weight="700" style="fill:#fff">İade edilen</text>
+   <line x1="420" y1="110" x2="420" y2="146" stroke="#2c4470" stroke-width="2.5" marker-end="url(#o3)"/><text x="430" y="134" font-weight="700" fill="#c2552a">hayır</text>
+   <polygon points="420,150 560,200 420,250 280,200" fill="#fff" stroke="#2c4470" stroke-width="2"/>
+   <text x="420" y="196" text-anchor="middle" font-size="15">"edilemedi" ya da</text><text x="420" y="216" text-anchor="middle" font-size="15">"teslim edilemez"?</text>
+   <line x1="560" y1="200" x2="836" y2="200" stroke="#2c4470" stroke-width="2.5" marker-end="url(#o3)"/><text x="600" y="190" font-weight="700" fill="#1f8a57">evet</text>
+   <rect x="840" y="170" width="250" height="60" rx="12" fill="#c2552a"/><text x="965" y="207" text-anchor="middle" font-weight="700" style="fill:#fff">Teslim edilemeyen</text>
+   <line x1="420" y1="250" x2="420" y2="286" stroke="#2c4470" stroke-width="2.5" marker-end="url(#o3)"/><text x="430" y="274" font-weight="700" fill="#c2552a">hayır</text>
+   <polygon points="420,290 560,335 420,380 280,335" fill="#fff" stroke="#2c4470" stroke-width="2"/>
+   <text x="420" y="340" text-anchor="middle" font-size="15">"teslim edildi"?</text>
+   <line x1="560" y1="335" x2="836" y2="335" stroke="#2c4470" stroke-width="2.5" marker-end="url(#o3)"/><text x="600" y="325" font-weight="700" fill="#1f8a57">evet</text>
+   <rect x="840" y="305" width="250" height="60" rx="12" fill="#1f8a57"/><text x="965" y="342" text-anchor="middle" font-weight="700" style="fill:#fff">Ulaştırılan</text>
+   <path d="M420 380 V410 H700" fill="none" stroke="#2c4470" stroke-width="2.5"/><text x="430" y="402" font-weight="700" fill="#c2552a">hayır</text>
+   <rect x="700" y="385" width="390" height="44" rx="12" fill="#2b6cb0"/><text x="895" y="414" text-anchor="middle" font-weight="700" style="fill:#fff">Devam eden</text>
+   <text x="10" y="160" font-size="15" fill="#5a6880">Örnekler:</text>
+   <text x="10" y="186" font-size="14" fill="#5a6880">GÖNDERİCİYE İADE EDİLDİ → İade</text>
+   <text x="10" y="210" font-size="14" fill="#5a6880">TESLİM EDİLEMEDİ(İADE İSTEĞİ)</text>
+   <text x="10" y="230" font-size="14" fill="#5a6880">   → Teslim edilemeyen</text>
+   <text x="10" y="254" font-size="14" fill="#5a6880">İADE SÜRECİNDE → Devam eden</text>
+   <text x="10" y="278" font-size="14" fill="#5a6880">TAŞIMA DURUMUNDA → Devam eden</text>
+  </g>
+ </svg>
+ </div>
+ <div class="kaynak">src/yurtici.js · grupBul · testler: araclar/test.mjs</div>
+ <div class="no"></div>
+</section>
+
+<!-- 9 · DAYANIKLILIK -->
+<section class="slayt">
+ <div class="ust">Algoritma · toplu sorgu</div>
+ <h2>Karşı sunucuya nazik ol, hataya dayanıklı ol</h2>
+ <p class="alt">45 gönderiyi aynı anda sormak sizi engelletir. Sıralı, aralıklı, geri çekilebilen bir döngü kullanıyoruz.</p>
+ <div style="flex:1">
+ <svg viewBox="10 90 1116 210" role="img" aria-label="Toplu sorgu zaman çizelgesi">
+  <line x1="20" y1="150" x2="1116" y2="150" stroke="#c9d1de" stroke-width="3"/>
+  <text x="20" y="290" font-size="15" fill="#5a6880">zaman →</text>
+  <g font-size="14" text-anchor="middle">
+   <rect x="30" y="120" width="70" height="60" rx="8" fill="#1f8a57"/><text x="65" y="156" style="fill:#fff">1 ✓</text>
+   <text x="137" y="110" fill="#5a6880">2,5 sn</text><line x1="104" y1="150" x2="170" y2="150" stroke="#8794a8" stroke-width="2" stroke-dasharray="4 4"/>
+   <rect x="174" y="120" width="70" height="60" rx="8" fill="#1f8a57"/><text x="209" y="156" style="fill:#fff">2 ✓</text>
+   <text x="281" y="110" fill="#5a6880">2,5 sn</text>
+   <rect x="318" y="120" width="70" height="60" rx="8" fill="#e8892f"/><text x="353" y="150" style="fill:#fff">3 ✗</text><text x="353" y="168" style="fill:#fff" font-size="11">geçici</text>
+   <text x="425" y="110" fill="#b8651a">8 sn</text>
+   <rect x="462" y="120" width="70" height="60" rx="8" fill="#1f8a57"/><text x="497" y="150" style="fill:#fff">3 ✓</text><text x="497" y="168" style="fill:#fff" font-size="11">tekrar</text>
+   <text x="569" y="110" fill="#5a6880">2,5 sn</text>
+   <rect x="606" y="120" width="70" height="60" rx="8" fill="#c2552a"/><text x="641" y="150" style="fill:#fff">4 ✗</text><text x="641" y="168" style="fill:#fff" font-size="11">HTTP 429</text>
+   <rect x="690" y="120" width="420" height="60" rx="8" fill="#fde2d6" stroke="#c2552a" stroke-dasharray="6 4"/>
+   <text x="900" y="148" fill="#c2552a" font-weight="700" font-size="16">Firma 15 dk beklemeye alınır</text>
+   <text x="900" y="170" fill="#c2552a">tur durur, kalanlar sorulmaz</text>
+  </g>
+  <g font-size="15">
+   <text x="30" y="226" font-weight="700">Sıralı + aralıklı</text><text x="30" y="248" fill="#5a6880">birer birer, 2,5 sn arayla</text>
+   <text x="318" y="226" font-weight="700">Yeniden deneme</text><text x="318" y="248" fill="#5a6880">geçici hatada 8 sn sonra 1 kez</text>
+   <text x="606" y="226" font-weight="700">Geri çekilme</text><text x="606" y="248" fill="#5a6880">401/403/429 → 15 dk hiç sorma</text>
+   <text x="870" y="226" font-weight="700">Devre kesici</text><text x="870" y="248" fill="#5a6880">5 hata, 0 başarı → dur</text>
+  </g>
+ </svg>
+ </div>
+ <div class="kavram"><b>Devre kesici (circuit breaker):</b> evdeki sigorta gibi. Aşırı hata görünce bir süre denemeyi keser, böylece ne karşı taraf ne siz boşuna yorulursunuz. <b>Oran sınırlama (rate limiting):</b> birim zamandaki istek sayısını sınırlamak.</div>
+ <div class="no"></div>
+</section>
+
+<!-- 10 · ADAPTÖR DESENİ -->
+<section class="slayt">
+ <div class="ust">Tasarım deseni</div>
+ <h2>Adaptör: her firma kendi dilini konuşur, sistem tek dil bilir</h2>
+ <div class="icerik">
+  <div class="sutun" style="flex:1.2">
+   <svg viewBox="0 0 620 430" role="img" aria-label="Adaptör deseni diyagramı">
+    <defs><marker id="o4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2c4470"/></marker></defs>
+    <g font-size="15">
+     <rect x="0" y="20" width="180" height="56" rx="10" fill="#fff" stroke="#1f4e9a" stroke-width="2"/><text x="90" y="44" text-anchor="middle" font-weight="700">Yurtiçi JSON</text><text x="90" y="64" text-anchor="middle" font-size="12" fill="#5a6880">ShipmentStatus…</text>
+     <rect x="0" y="100" width="180" height="56" rx="10" fill="#fff" stroke="#c9d1de" stroke-dasharray="5 4"/><text x="90" y="124" text-anchor="middle" font-weight="700" fill="#5a6880">Aras (ileride)</text><text x="90" y="144" text-anchor="middle" font-size="12" fill="#5a6880">gerçek kodla doğrulanınca</text>
+     <rect x="0" y="180" width="180" height="56" rx="10" fill="#fff" stroke="#c9d1de" stroke-dasharray="5 4"/><text x="90" y="204" text-anchor="middle" font-weight="700" fill="#5a6880">PTT (ileride)</text><text x="90" y="224" text-anchor="middle" font-size="12" fill="#5a6880">…</text>
+     <rect x="0" y="260" width="180" height="56" rx="10" fill="#fff" stroke="#c9d1de"/><text x="90" y="284" text-anchor="middle" font-weight="700">Elle durum</text><text x="90" y="304" text-anchor="middle" font-size="12" fill="#5a6880">otomatik olmayan firmalar</text>
+     <rect x="220" y="20" width="140" height="56" rx="10" fill="#eef3fb"/><text x="290" y="54" text-anchor="middle">yurtici.js</text>
+     <rect x="220" y="100" width="140" height="56" rx="10" fill="#f4f6fa" stroke="#c9d1de" stroke-dasharray="5 4"/><text x="290" y="134" text-anchor="middle" fill="#5a6880">aras.js</text>
+     <rect x="220" y="180" width="140" height="56" rx="10" fill="#f4f6fa" stroke="#c9d1de" stroke-dasharray="5 4"/><text x="290" y="214" text-anchor="middle" fill="#5a6880">ptt.js</text>
+     <rect x="220" y="260" width="140" height="56" rx="10" fill="#eef3fb"/><text x="290" y="294" text-anchor="middle">/api/g/:id/durum</text>
+     <g stroke="#2c4470" stroke-width="2" marker-end="url(#o4)">
+      <line x1="180" y1="48" x2="216" y2="48"/><line x1="180" y1="128" x2="216" y2="128"/><line x1="180" y1="208" x2="216" y2="208"/><line x1="180" y1="288" x2="216" y2="288"/>
+      <line x1="360" y1="48" x2="416" y2="150"/><line x1="360" y1="128" x2="416" y2="160"/><line x1="360" y1="208" x2="416" y2="172"/><line x1="360" y1="288" x2="416" y2="182"/>
+     </g>
+     <rect x="420" y="110" width="200" height="110" rx="14" fill="#1b2d4f"/>
+     <text x="520" y="140" text-anchor="middle" font-weight="700" style="fill:#ffb36b">Ortak biçim</text>
+     <text x="520" y="166" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" style="fill:#fff">{ ok, grup, detay,</text>
+     <text x="520" y="186" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" style="fill:#fff">  birim, teslim }</text>
+     <line x1="520" y1="220" x2="520" y2="270" stroke="#2c4470" stroke-width="2.5" marker-end="url(#o4)"/>
+     <rect x="420" y="274" width="200" height="70" rx="12" fill="#fff" stroke="#1b2d4f" stroke-width="2"/>
+     <text x="520" y="304" text-anchor="middle" font-weight="700">durumKaydet</text><text x="520" y="326" text-anchor="middle" font-size="13" fill="#5a6880">arayüz · cron · CSV</text>
+     <text x="0" y="380" font-size="15" fill="#5a6880">Kayıt: FIRMALAR (12 firma: ad, renk, bağlantı, takma adlar)</text>
+     <text x="0" y="404" font-size="15" fill="#5a6880">Yönlendirme: SORGULAYICI = { yurtici: yurticiSorgula }</text>
+    </g>
+   </svg>
+  </div>
+  <div class="sutun" style="display:flex;flex-direction:column;gap:12px">
+   <pre><span class="y">// src/firmalar.js</span>
+<span class="t">const</span> SORGULAYICI = {
+  yurtici: yurticiSorgula,
+  <span class="g">// aras: arasSorgula,  ← 1 satır</span>
+};</pre>
+   <div class="kavram"><b>Açık/kapalı ilkesi:</b> genişlemeye açık, değişikliğe kapalı. Yeni firma eklemek için 1 dosya + 1 satır yeter; liste, cron, CSV ve arayüz hiç değişmez.</div>
+   <div class="kavram"><b>Tek doğruluk kaynağı:</b> firma listesi yalnızca sunucuda. Arayüz onu <code>/api/firmalar</code>'dan alır; iki kopya olsaydı er geç birbirinden ayrılırdı.</div>
+   <div class="ders"><b>Dürüstlük kuralı:</b> gerçek gönderi koduyla denenmemiş adaptör eklenmez. Dürüst bir eksik, sessizce yanlış veri üretmekten iyidir.</div>
+  </div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 11 · DESİ -->
+<section class="slayt">
+ <div class="ust">Algoritma · desi</div>
+ <h2>Desi: hacmi kiloya çeviren ortak dil</h2>
+ <div class="icerik">
+  <div class="sutun">
+   <svg viewBox="0 0 560 380" role="img" aria-label="Koli ölçüleri çizimi">
+    <g stroke="#1b2d4f" stroke-width="2.5" stroke-linejoin="round">
+     <polygon points="90,150 330,150 330,330 90,330" fill="#ffe6cc"/>
+     <polygon points="90,150 190,80 430,80 330,150" fill="#ffd2a3"/>
+     <polygon points="330,150 430,80 430,260 330,330" fill="#f5b877"/>
+    </g>
+    <g font-size="18" font-weight="700">
+     <text x="210" y="360" text-anchor="middle">en 50 cm</text>
+     <text x="450" y="180">boy 40 cm</text>
+     <text x="40" y="245" text-anchor="middle" transform="rotate(-90 40 245)">yükseklik 30 cm</text>
+     <text x="260" y="40" text-anchor="middle" fill="#c2552a">25 kg · 2 adet</text>
+    </g>
+   </svg>
+  </div>
+  <div class="sutun" style="display:flex;flex-direction:column;gap:14px">
+   <pre>desi    = en × boy × yükseklik ÷ <span class="t">3000</span>
+        = 50 × 40 × 30 ÷ 3000 = <span class="t">20</span>
+ücretli = max(desi, kg) = max(20, 25) = <span class="t">25</span>
+yuvarlı = ⌈25⌉ = 25
+toplam  = 25 × 2 adet = <span class="g">50</span></pre>
+   <table>
+    <tr><th>Bölen</th><th>Kullanım</th></tr>
+    <tr><td>3000</td><td>Yurt içi kargo (standart)</td></tr>
+    <tr><td>5000</td><td>Uluslararası ekspres / hava</td></tr>
+   </table>
+   <div class="kavram"><b>Neden max?</b> Yastık gibi hafif ama hacimli koli araçta yer kaplar, desiden ücretlenir. Cıvata gibi küçük ama ağır koli kilodan ücretlenir.</div>
+   <div class="ders">Hesap <b>telefonda</b> yapılır, sunucuya gitmez. Sonucu yalnızca o anki kullanıcı görür (bkz. "veri nerede yaşamalı").</div>
+  </div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 12 · GÜVENLİK -->
+<section class="slayt">
+ <div class="ust">Güvenlik</div>
+ <h2>Katman katman savunma (defense in depth)</h2>
+ <div class="icerik">
+  <div class="sutun">
+   <svg viewBox="0 0 500 440" role="img" aria-label="Güvenlik katmanları">
+    <g text-anchor="middle" font-weight="700">
+     <circle cx="250" cy="220" r="210" fill="#eef3fb" stroke="#2b6cb0" stroke-width="2"/>
+     <circle cx="250" cy="220" r="160" fill="#e0eaf7" stroke="#2b6cb0" stroke-width="2"/>
+     <circle cx="250" cy="220" r="110" fill="#cfdcf0" stroke="#2b6cb0" stroke-width="2"/>
+     <circle cx="250" cy="220" r="60" fill="#1b2d4f"/>
+     <text x="250" y="216" font-size="18" style="fill:#fff">Veri</text>
+     <text x="250" y="238" font-size="13" style="fill:#ffb36b">bind() · CSV</text>
+     <text x="250" y="42" font-size="18">Ağ</text>
+     <text x="250" y="92" font-size="18">Giriş</text>
+     <text x="250" y="142" font-size="18">Oturum</text>
+     <text x="250" y="404" font-size="13" fill="#5a6880">HTTPS · CSP · robots.txt</text>
+     <text x="250" y="354" font-size="13" fill="#5a6880">PIN · deneme sınırı</text>
+     <text x="250" y="304" font-size="13" fill="#5a6880">çerez · CSRF</text>
+    </g>
+   </svg>
+  </div>
+  <div class="sutun" style="flex:1.4">
+   <table>
+    <tr><th>Tehdit</th><th>Önlem</th></tr>
+    <tr><td>PIN tahmini</td><td>IP başına 15 dk'da 6, toplamda 40 deneme</td></tr>
+    <tr><td>Zamanlama saldırısı</td><td>Özetler <b>sabit zamanlı</b> karşılaştırılır (<code>esit</code>)</td></tr>
+    <tr><td>Veritabanı sızıntısı</td><td>Oturum anahtarının kendisi değil, SHA-256 özeti saklanır</td></tr>
+    <tr><td>Çerez çalma</td><td><code>HttpOnly</code> · <code>Secure</code> · <code>SameSite=Strict</code> · <code>__Host-</code></td></tr>
+    <tr><td>CSRF</td><td>Her POST'ta <code>Origin</code> denetimi → değilse 403</td></tr>
+    <tr><td>XSS</td><td>Hep <code>textContent</code> (innerHTML yok) + sıkı CSP</td></tr>
+    <tr><td>SQL enjeksiyonu</td><td><code>?</code> yer tutucu + <code>bind()</code></td></tr>
+    <tr><td>CSV enjeksiyonu</td><td><code>= + - @</code> ile başlayana <code>'</code> eklenir</td></tr>
+   </table>
+   <div class="kavram" style="margin-top:12px"><b>En az bilgi ilkesi:</b> Saklamak zorunda olmadığını saklama, göstermek zorunda olmadığını gösterme.</div>
+  </div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 13 · ORTAMLAR VE DAĞITIM -->
+<section class="slayt">
+ <div class="ust">Dağıtım</div>
+ <h2>Aynı kod, iki ortam, birbirine dokunmayan veriler</h2>
+ <div style="flex:1">
+ <svg viewBox="0 0 1136 300" role="img" aria-label="Yerel ve bulut ortamları">
+  <defs><marker id="o5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8892f"/></marker></defs>
+  <g font-size="16">
+   <rect x="10" y="10" width="430" height="280" rx="16" fill="#fff" stroke="#c9d1de" stroke-width="2"/>
+   <text x="30" y="46" font-size="21" font-weight="700">Bilgisayar · yerel</text>
+   <text x="30" y="84">wrangler dev --local  →  :8788</text>
+   <text x="30" y="114">D1 = .wrangler/ içinde SQLite dosyası</text>
+   <text x="30" y="144">PIN = .dev.vars (git dışı)</text>
+   <text x="30" y="174">cron çalışmaz</text>
+   <text x="30" y="216" fill="#1f8a57" font-weight="700">Deneme serbest, gerçek veri</text>
+   <text x="30" y="240" fill="#1f8a57" font-weight="700">kirlenmez</text>
+   <line x1="450" y1="150" x2="680" y2="150" stroke="#e8892f" stroke-width="4" marker-end="url(#o5)"/>
+   <text x="565" y="128" text-anchor="middle" font-weight="700" fill="#b8651a">npx wrangler deploy</text>
+   <text x="565" y="180" text-anchor="middle" font-size="14" fill="#5a6880">önce: d1 migrations apply --remote</text>
+   <rect x="690" y="10" width="436" height="280" rx="16" fill="#fff7ee" stroke="#e8892f" stroke-width="2"/>
+   <text x="710" y="46" font-size="21" font-weight="700">Cloudflare · canlı</text>
+   <text x="710" y="84">kargotakipmerkezi.xair.workers.dev</text>
+   <text x="710" y="114">D1 kargo-merkez (Doğu Avrupa)</text>
+   <text x="710" y="144">PIN = wrangler secret (şifreli)</text>
+   <text x="710" y="174">cron 08–20, 2 saatte bir</text>
+   <text x="710" y="216" font-weight="700" fill="#b8651a">Geri al: wrangler rollback (kod)</text>
+   <text x="710" y="240" font-weight="700" fill="#b8651a">D1 Time Travel (veri)</text>
+  </g>
+ </svg>
+ </div>
+ <div class="icerik" style="flex:0 0 auto;gap:20px">
+  <div class="kavram sutun"><b>Yapılandırma kod olarak:</b> <code>wrangler.jsonc</code> neyin nerede çalıştığını yazılı tutar; kopyalanabilir, geri alınabilir.</div>
+  <div class="kavram sutun"><b>Sırlar koda yazılmaz:</b> kod paylaşılabilir, PIN paylaşılmamalı.</div>
+  <div class="kavram sutun"><b>Duman testi:</b> yayından hemen sonra giriş, liste, gerçek sorgu ve <b>eski servisin ayakta olduğu</b> denendi.</div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 14 · TEST -->
+<section class="slayt">
+ <div class="ust">Test ve doğrulama</div>
+ <h2>Test piramidi: altta çok ve hızlı, üstte az ve gerçek</h2>
+ <div class="icerik">
+  <div class="sutun">
+   <svg viewBox="0 0 520 400" role="img" aria-label="Test piramidi">
+    <g text-anchor="middle" font-weight="700" font-size="17">
+     <polygon points="260,10 360,130 160,130" fill="#e8892f"/><text x="260" y="112" style="fill:#fff">Duman</text>
+     <polygon points="160,140 360,140 430,260 90,260" fill="#2b6cb0"/><text x="260" y="196" style="fill:#fff">Uçtan uca (yerel)</text><text x="260" y="222" font-size="14" style="fill:#e6edf7">curl · giriş, CSRF, ekle, CSV</text>
+     <polygon points="90,270 430,270 510,390 10,390" fill="#1f8a57"/><text x="260" y="324" style="fill:#fff">Birim testleri (ağsız)</text><text x="260" y="350" font-size="14" style="fill:#e6edf7">npm test · grup, JSON, firma, desi</text>
+    </g>
+   </svg>
+  </div>
+  <div class="sutun">
+   <table>
+    <tr><th>Ne</th><th>Sonuç</th></tr>
+    <tr><td>Birim testleri (<code>npm test</code>)</td><td>✅ geçti</td></tr>
+    <tr><td>Canlı Yurtiçi sorgusu</td><td>✅</td></tr>
+    <tr><td>Uçtan uca yerel API</td><td>✅</td></tr>
+    <tr><td>Canlı duman testi + eski servis</td><td>✅</td></tr>
+    <tr><td>Arayüz söz dizimi / öğe kimlikleri</td><td>✅ (ekranda deneme sizde)</td></tr>
+    <tr><td>Yurtiçi dışı otomatik sorgu</td><td>❌ gerçek kod yok, eklenmedi</td></tr>
+   </table>
+   <div class="kavram" style="margin-top:14px"><b>Neden ağsız birim testi?</b> Ağ yavaş ve kararsızdır. <code>cozJson</code> saf bir fonksiyon olduğu için örnek JSON ile saniyeler içinde test edilir.</div>
+  </div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 15 · AI İLE MÜHENDİSLİK -->
+<section class="slayt">
+ <div class="ust">Geliştirme süreci</div>
+ <h2>AI ile çalışırken mühendisin rolü</h2>
+ <p class="alt">Claude Code (VS Code içinde çalışan AI ajanı) kodu okudu, araştırdı, yazdı, test etti, yayınladı. Kararları siz verdiniz.</p>
+ <div class="adimlar">
+  <div class="kart"><span class="n">1</span>Önce <b>oku</b>, sonra yaz. Var olan kod, şema ve testler.</div>
+  <div class="kart"><span class="n">2</span>Keşfi <b>kanıtla</b> yap. Takip adresleri sahte kodla yoklandı: 200 / 403 / captcha.</div>
+  <div class="kart"><span class="n">3</span><b>Küçük adım</b>, hemen doğrula. Test → yerel → bulut.</div>
+  <div class="kart"><span class="n">4</span>Geri dönüşü zor işlerde <b>onay</b>. Yayın "çalışsın" kararından sonra yapıldı.</div>
+  <div class="kart"><span class="n">5</span><b>Dürüst</b> raporla. Doğrulanmayan "doğrulanmadı" diye yazılır.</div>
+ </div>
+ <div class="icerik" style="margin-top:22px;flex:0 0 auto">
+  <div class="sutun"><table>
+   <tr><th>Sizin verdiğiniz mimari kararlar</th></tr>
+   <tr><td>"Mobil servise dokunma" → ayrı Worker, ayrı D1, ayrı çerez</td></tr>
+   <tr><td>"Codex'le bağı kes" → eski veri ve kod yolları silindi</td></tr>
+   <tr><td>"Cloudflare'de çalışsın" → bulut yayını</td></tr>
+  </table></div>
+  <div class="sutun"><div class="ders" style="height:100%"><b>Ders:</b> AI hızlı yazar. <b>Ne yapılacağına, neyin yeterince doğrulandığına ve hangi riskin kabul edildiğine</b> karar veren mühendistir. Mimar olmak, bu soruları sormayı alışkanlık hâline getirmektir.</div></div>
+ </div>
+ <div class="no"></div>
+</section>
+
+<!-- 16 · ALIŞTIRMALAR -->
+<section class="slayt">
+ <div class="ust">Sıra sizde</div>
+ <h2>Alıştırmalar ve yol haritası</h2>
+ <div class="icerik">
+  <div class="sutun">
+   <ol style="margin:0;padding-left:26px">
+    <li><b>SQL:</b> İl bazında "Teslim edilemeyen" sayısını bulun (<code>JOIN</code> + <code>GROUP BY</code>).</li>
+    <li><b>Okuma:</b> <code>grupBul</code> kurallarının sırasını değiştirirseniz hangi test kırılır? Önce tahmin edin.</li>
+    <li><b>Tasarım:</b> Desiye "en az 1 desi" kuralını nereye eklerdiniz? Hangi testi yazardınız?</li>
+    <li><b>Mimari:</b> "Durum değişince bildirim" için kancayı nereye koyardınız? Bildirim başarısız olursa sorgu da başarısız mı sayılmalı?</li>
+    <li><b>Adaptör:</b> Gerçek bir Aras kodu gelince <code>aras.js</code> için hangi adımları izlersiniz?</li>
+   </ol>
+  </div>
+  <div class="sutun">
+   <div class="kart" style="margin-bottom:12px"><b style="color:var(--turuncu)">2. aşama</b> (anlaşma gerekmez)<br><span style="font-size:18px">Diğer firmalara otomatik sorgu · bildirim · gecikme uyarısı · teslim süresi analizi · alıcıya takip bağlantısı · desiden fiyat</span></div>
+   <div class="kart"><b style="color:var(--mor)">3. aşama</b> (firma API'si gerekir)<br><span style="font-size:18px">Gönderi oluşturma + barkod · canlı fiyat karşılaştırma · kolay iade · pazar yeri siparişleri · adres doğrulama</span></div>
+   <p style="font-size:17px;color:var(--soluk)">Ayrıntılar: README.md · YOL_HARITASI.md · docs/RAPOR.md</p>
+  </div>
+ </div>
+ <div class="no"></div>
+</section>
+
+</div>
+<div id="ilerleme"></div>
+<div id="ipucu">← → · F tam ekran · P yazdır/PDF</div>
+<script>
+(()=>{
+const s=[...document.querySelectorAll('.slayt')];let i=0;
+s.forEach((x,n)=>{const no=x.querySelector('.no');if(no)no.textContent=(n+1)+' / '+s.length});
+function olcekle(){const k=Math.min(innerWidth/1280,innerHeight/720)*.97;document.getElementById('sahne').style.setProperty('--olcek',k)}
+function git(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,k)=>x.classList.toggle('aktif',k===i));document.getElementById('ilerleme').style.width=((i+1)/s.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',olcekle);
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();git(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();git(i-1)}
+ else if(e.key==='Home')git(0);else if(e.key==='End')git(s.length-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+ else if(e.key==='p'||e.key==='P')print();
+});
+addEventListener('click',e=>{if(e.target.closest('a'))return;git(e.clientX>innerWidth/2?i+1:i-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)git(d<0?i+1:i-1);x0=null});
+olcekle();git((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+</body>
+</html>
